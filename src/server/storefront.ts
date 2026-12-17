@@ -1,0 +1,78 @@
+import type { PrismaClient } from "@/generated/prisma/client";
+import { loadConfig } from "@/lib/config";
+import { defaultRules, unitPriceCents, type PricingRules } from "@/lib/pricing";
+import { getLatestRate } from "./rates";
+
+export type Card = { id: string; title: string; image: string | null; priceCents: number };
+export type Listing = { items: Card[]; total: number; page: number; pages: number; noRate: boolean };
+
+export const PAGE_SIZE = 24;
+
+export function rulesFromEnv(env: Record<string, string | undefined> = process.env): PricingRules {
+  try {
+    const c = loadConfig(env);
+    return {
+      singleMargin: c.MARGIN_SINGLE,
+      multiMargin: c.MARGIN_MULTI,
+      multiThreshold: c.MULTI_THRESHOLD,
+      logisticsCents: Math.round(c.LOGISTICS_USD * 100),
+    };
+  } catch {
+    return defaultRules;
+  }
+}
+
+export type ListQuery = { category?: string; ages?: string[]; q?: string; page?: number };
+
+// Visible products only, priced in USD from the latest stored rate.
+export async function listProducts(
+  db: PrismaClient,
+  query: ListQuery,
+  rules: PricingRules = defaultRules,
+): Promise<Listing> {
+  const rate = await getLatestRate(db);
+  const page = Math.max(1, Math.floor(query.page ?? 1));
+  if (!rate) return { items: [], total: 0, page, pages: 0, noRate: true };
+
+  const where = {
+    visible: true,
+    ...(query.category ? { category: query.category } : {}),
+    ...(query.ages?.length ? { sizes: { hasSome: query.ages } } : {}),
+    ...(query.q ? { title: { contains: query.q.replace(/[\\%_]/g, "\\$&"), mode: "insensitive" as const } } : {}),
+  };
+  const [total, rows] = await Promise.all([
+    db.product.count({ where }),
+    db.product.findMany({
+      where,
+      orderBy: [{ updatedAt: "desc" }, { id: "asc" }],
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+  ]);
+  const items: Card[] = [];
+  for (const p of rows) {
+    const priceCents = unitPriceCents(Number(p.priceEgp), rate.egpPerUsd, rules.singleMargin);
+    if (priceCents === null) continue;
+    items.push({ id: p.id, title: p.title, image: p.images[0] ?? null, priceCents });
+  }
+  return { items, total, page, pages: Math.ceil(total / PAGE_SIZE), noRate: false };
+}
+
+export async function getProductPage(db: PrismaClient, id: string, rules: PricingRules = defaultRules) {
+  const rate = await getLatestRate(db);
+  const p = await db.product.findFirst({ where: { id, visible: true } });
+  if (!p || !rate) return null;
+  const single = unitPriceCents(Number(p.priceEgp), rate.egpPerUsd, rules.singleMargin);
+  const multi = unitPriceCents(Number(p.priceEgp), rate.egpPerUsd, rules.multiMargin);
+  if (single === null || multi === null) return null;
+  return {
+    id: p.id,
+    title: p.title,
+    images: p.images,
+    sizes: p.sizes,
+    category: p.category,
+    code: p.sourceId,
+    singleCents: single,
+    multiCents: multi,
+  };
+}
