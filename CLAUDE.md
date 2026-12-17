@@ -1,8 +1,8 @@
 # buytwo — CLAUDE.md
 
 ## Status
-- **Current Phase:** 1 (Requirements, awaiting /clarify)
-- **Last Completed Phase:** —
+- **Current Phase:** 4 (Epics & Stories, not started)
+- **Last Completed Phase:** 3 (Plan Report)
 - **Last Completed Epic:** —
 - **Deployment Status:** IN PROGRESS
 
@@ -15,9 +15,9 @@ Arabic-only (RTL) storefront selling products to customers in Yemen, sourced fro
 3. Ask: "Ready to continue Phase [N]?"
 
 ## Phase Progress
-- [ ] Phase 1 — Requirements (draft written, /clarify pending)
-- [ ] Phase 2 — Planning
-- [ ] Phase 3 — Plan Report
+- [x] Phase 1 — Requirements
+- [x] Phase 2 — Planning
+- [x] Phase 3 — Plan Report
 - [ ] Phase 4 — Epics & Stories
 - [ ] Phase 5 — Figma Design
 - [ ] Phase 6 — Tech Stack
