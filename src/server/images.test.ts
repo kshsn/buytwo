@@ -15,8 +15,8 @@ describe("storeImage", () => {
   it("copies once and does not re-download", async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
     const f = vi.fn(async () => ok());
-    const a = await storeImage("https://x.test/a.png", dir, f);
-    const b = await storeImage("https://x.test/a.png", dir, f);
+    const a = await storeImage("https://m.media-amazon.com/a.png", dir, f);
+    const b = await storeImage("https://m.media-amazon.com/a.png", dir, f);
     expect(a).toBe(b);
     expect(a).toMatch(/^\/images\/.+\.webp$/);
     expect(f).toHaveBeenCalledTimes(1);
@@ -24,19 +24,33 @@ describe("storeImage", () => {
   it("shares one download for parallel calls", async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
     const f = vi.fn(async () => ok());
-    await Promise.all([storeImage("https://x.test/p.png", dir, f), storeImage("https://x.test/p.png", dir, f)]);
+    await Promise.all([storeImage("https://m.media-amazon.com/p.png", dir, f), storeImage("https://m.media-amazon.com/p.png", dir, f)]);
     expect(f).toHaveBeenCalledTimes(1);
     expect((await readdir(dir)).length).toBe(1);
+  });
+  it("refuses non-https and unknown hosts without fetching", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
+    const f = vi.fn(async () => ok());
+    for (const u of ["http://m.media-amazon.com/a.png", "https://evil.test/a.png", "https://169.254.169.254/x", "not a url"]) {
+      expect(await storeImage(u, dir, f)).toBeNull();
+    }
+    expect(f).not.toHaveBeenCalled();
+  });
+  it("rejects an oversized image", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
+    const big = async () => new Response(new Uint8Array(1), { status: 200, headers: { "content-length": String(20 * 1024 * 1024) } });
+    expect(await storeImage("https://m.media-amazon.com/big.png", dir, big)).toBeNull();
+    expect(await readdir(dir)).toEqual([]);
   });
   it("returns null for empty url or 404 and leaves no file", async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
     expect(await storeImage("", dir)).toBeNull();
-    expect(await storeImage("https://x.test/m.png", dir, async () => new Response("", { status: 404 }))).toBeNull();
+    expect(await storeImage("https://m.media-amazon.com/m.png", dir, async () => new Response("", { status: 404 }))).toBeNull();
     expect(await readdir(dir)).toEqual([]);
   });
   it("leaves no partial file when the download is interrupted", async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
-    const r = await storeImage("https://x.test/i.png", dir, async () => { throw new Error("net"); });
+    const r = await storeImage("https://m.media-amazon.com/i.png", dir, async () => { throw new Error("net"); });
     expect(r).toBeNull();
     expect(await readdir(dir)).toEqual([]);
   });
