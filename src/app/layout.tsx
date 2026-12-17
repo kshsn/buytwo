@@ -1,18 +1,31 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
+import { Suspense } from "react";
+import { HowItWorks } from "@/components/how-it-works";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import "./globals.css";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 
 export const metadata: Metadata = {
-  title: "buytwo",
-  description: "تسوّق من مصر ووصّل إلى اليمن",
+  title: "buytwo — تسوّق من مصر ونوصّل إلى اليمن",
+  description: "تسوّق ملابس النساء والأطفال من مصر ونوصّلها لك إلى اليمن خلال أسبوع من تأكيد الدفع.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <SiteHeader />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
+        <HowItWorks />
+        <SiteFooter />
+        <Suspense fallback={null}>
+          <WhatsAppButton />
+        </Suspense>
+      </body>
     </html>
   );
 }
