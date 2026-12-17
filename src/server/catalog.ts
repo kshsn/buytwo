@@ -11,6 +11,7 @@ export const productInput = z.object({
   priceEgp: z.number().positive(),
   stock: z.number().int().min(0).default(0),
   sourceUrl: z.string().optional(),
+  visible: z.boolean().optional(), // only used when the product is first created
 });
 export type ProductInput = z.input<typeof productInput>;
 
@@ -23,7 +24,9 @@ export async function upsertProduct(db: PrismaClient, raw: ProductInput) {
       return tx.product.create({ data });
     }
     // visibility is never touched by importers: a hidden product stays hidden
-    const updated = await tx.product.update({ where: key, data });
+    const { visible: _ignored, ...rest } = data;
+    void _ignored;
+    const updated = await tx.product.update({ where: key, data: rest });
     if (Number(existing.priceEgp) !== data.priceEgp) {
       await tx.priceHistory.create({
         data: { productId: existing.id, oldPrice: existing.priceEgp, newPrice: data.priceEgp },
