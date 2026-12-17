@@ -13,6 +13,7 @@ const schema = z.object({
   BLOCKED_KEYWORDS: z.string().default(""),
   ALERT_EMAIL_TO: z.string().optional(),
   SMTP_URL: z.string().optional(),
+  ENABLED_SOURCES: z.string().default("amazon"), // comma list: amazon, noon
   REFRESH_CRON: z.string().default("0 6 * * *"),
 });
 
