@@ -1,6 +1,6 @@
 # Epic 001 — Foundation and Catalog
 
-**Status:** Not started
+**Status:** Built, awaiting review
 **Phase:** 7 — Build
 
 ---
@@ -26,7 +26,7 @@ A deployed, repeatable project skeleton holding a product catalog with price his
 - [ ] Network failure mid-deploy: previous version stays live (rollback) and the failure is logged
 - [ ] Two deploys triggered at once: the second waits or is rejected; no half-deployed state
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
@@ -44,7 +44,7 @@ A deployed, repeatable project skeleton holding a product catalog with price his
 - [ ] Database unavailable during save: error returned, no partial product or history row
 - [ ] Duplicate submission of identical data: no new history row is created
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
@@ -62,7 +62,7 @@ A deployed, repeatable project skeleton holding a product catalog with price his
 - [ ] Network failure on the request: UI shows the error and the product keeps its previous state
 - [ ] Hide clicked twice: second call is harmless and the state remains hidden
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
@@ -80,13 +80,13 @@ A deployed, repeatable project skeleton holding a product catalog with price his
 - [ ] Download interrupted: no partial file is saved; retried on the next run
 - [ ] Same image submitted twice in parallel: one stored file
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
 ## Epic Checklist
-- [ ] All stories marked complete
-- [ ] Type check passing (per Phase 6 stack)
-- [ ] Linter passing (per Phase 6 stack)
+- [x] All stories marked complete
+- [x] Type check passing (per Phase 6 stack)
+- [x] Linter passing (per Phase 6 stack)
 - [ ] Committed and pushed to GitHub
 - [ ] Project CLAUDE.md updated with last completed epic
