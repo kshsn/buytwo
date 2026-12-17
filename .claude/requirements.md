@@ -35,7 +35,12 @@ Item costs 1,000 EGP (about $20 at a given rate):
 - **Language:** clear Arabic with a warm, friendly Yemeni tone in short messages and buttons; avoid Egyptian slang even though the products come from Egypt
 - **Layout:** full RTL, large tap targets, light pages for slow mobile data; mobile-first, since most customers will arrive from WhatsApp, Facebook and Instagram
 - **Prices:** **USD only** (decided by owner); no SAR or YER shown, which also avoids the Aden vs Sanaa exchange-rate problem
-- **Categories:** put modest wear first (abayas, jalabiyas, thobes, hijabs, kids), then everyday clothing; add Ramadan, Eid and back-to-school seasonal banners
+- **Target customers:** women and kids are the main audience (decided by owner); men's items are secondary
+- **Women:** abayas, jalabiyas, dresses, hijabs and scarves, modest everyday wear, home and prayer clothing, underwear and sleepwear, shoes, bags, beauty and accessories
+- **Kids:** girls, boys, babies and newborns; school wear, Eid outfits, shoes, toys and baby essentials; size/age filter (0-3m up to 14y)
+- **Navigation:** home page opens on "Women" and "Kids" as the two big entries; size guide on every product page
+- **Seasons:** Ramadan, Eid and back-to-school banners
+- **Sourcing impact:** prefer sources strong in women's and kids' ranges (Noon, Jumia, Dress Code, Style Treasure, Defacto); American Eagle is lower priority
 - **Delivery:** city picker covering Sanaa, Aden, Taiz, Ibb, Hodeidah, Mukalla and others, with the "ships within a week" promise shown clearly
 - **Trust:** a short "how ordering works" strip (choose, WhatsApp, send slip, we verify, we ship), the WhatsApp number on every page, and customer reviews later
 - **Payment page:** shows the cash wallet number, with the QR code once provided, and tells the customer to send the slip on WhatsApp
