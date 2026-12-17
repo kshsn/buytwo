@@ -2,6 +2,7 @@ import { PgBoss } from "pg-boss";
 import { loadConfig } from "@/lib/config";
 import { parseKeywords } from "@/lib/filters";
 import { withBrowserFetcher } from "@/importers/browser";
+import { makeAmazonImporter } from "@/importers/amazon";
 import { makeNoonImporter } from "@/importers/noon";
 import { makeEmailAlert } from "@/server/alerts";
 import { getDb } from "@/server/db";
@@ -14,6 +15,7 @@ const QUEUE = "morning-refresh";
 async function main() {
   const cfg = loadConfig();
   const alert = makeEmailAlert(cfg);
+  const enabled = cfg.ENABLED_SOURCES.split(",").map((x) => x.trim());
   const boss = new PgBoss(cfg.DATABASE_URL);
   boss.on("error", (e) => console.error("pg-boss error", e));
   await boss.start();
@@ -24,7 +26,10 @@ async function main() {
     await withBrowserFetcher(async (getHtml) => {
       const result = await runMorningRefresh(getDb(), {
         provider: makeHttpRateProvider(),
-        importers: [makeNoonImporter(getHtml)],
+        importers: [
+          ...(enabled.includes("amazon") ? [makeAmazonImporter(getHtml)] : []),
+          ...(enabled.includes("noon") ? [makeNoonImporter(getHtml)] : []),
+        ],
         alert,
         storeImage: (u) => storeImage(u, cfg.IMAGE_DIR),
         blocked: parseKeywords(cfg.BLOCKED_KEYWORDS),
