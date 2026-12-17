@@ -37,3 +37,25 @@ model PriceHistory {
 
   @@index([productId, changedAt])
 }
+
+model ImportRun {
+  id         String    @id @default(cuid())
+  source     String
+  kind       String    @default("import")
+  status     String    // running | ok | failed
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  imported   Int       @default(0)
+  skipped    Int       @default(0)
+  error      String?
+  repeated   Boolean   @default(false)
+
+  @@index([source, startedAt])
+}
+
+model FxRate {
+  id        String   @id @default(cuid())
+  date      String   @unique // YYYY-MM-DD, Cairo day
+  egpPerUsd Decimal  @db.Decimal(12, 6)
+  fetchedAt DateTime @default(now())
+}
