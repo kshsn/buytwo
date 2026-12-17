@@ -6,7 +6,8 @@ Sell products from Egypt to customers in Yemen via an Arabic website. Orders are
 ## Confirmed
 - Brand/site name: **buytwo**
 - Sources (all Egyptian): **Amazon Egypt, Noon Egypt, Jumia Egypt, American Eagle Egypt, Defacto Egypt, Dress Code, Brantu, Style Treasure, Mitcha, Merchant app**
-  - Launch with Amazon + Noon; add the rest as importers in later epics (one importer per source, each can break independently)
+  - Launch with **Noon only**; add Amazon once the Noon importer is stable, then the rest, one importer per source (each can break independently)
+  - Launch catalog: about **500 items** from Noon; a full refresh run should finish within 1 hour
   - Mitcha and Merchant are app-first, so import may need manual entry instead of link paste
 - Language: **Arabic only** (RTL)
 - Display currency: **USD**, converted from EGP using a USD rate
@@ -20,12 +21,18 @@ Sell products from Egypt to customers in Yemen via an Arabic website. Orders are
 - **Cart:** customers add items to a cart; the site shows the total (with the 20% margin when the cart has 2+ items) and sends **one WhatsApp message** with the whole order
 - **Orders are saved by the site:** every WhatsApp redirect creates an order record that can be listed, searched and marked (slip verified, shipped)
 - **Price lock:** the customer pays the price shown when the message was sent; later source price rises are absorbed by buytwo, and an out-of-stock item is refunded or replaced
-- **Catalog:** whole women's and kids' categories are imported **automatically** from the sources (thousands of items), refreshed every 24 hours; imported items go **live automatically** with no approval step, and an admin can hide items afterwards
+- **Catalog:** whole women's and kids' categories are imported **automatically** from the sources (about 500 items per source at launch, growing later), refreshed every morning; imported items go **live automatically** with no approval step, and an admin can hide items afterwards
 - **Returns:** the customer can return an item within **10 days** if the customer pays the return shipping
 
 ## Working assumptions (shout if wrong)
 - The 20% margin applies to **all items** in an order of 2 or more items, not only the second
-- USD rate is fetched automatically each 24h with the prices
+- USD rate is fetched automatically every morning, before prices are refreshed
+- Each saved order stores the customer's name, phone, city and the locked prices (the cart form collects name and phone)
+- Customers can search products by Arabic title
+- Orders should ship within 1 week of verified payment; the admin list marks orders still not shipped after 6 days as overdue
+- Alerts (importer failures, stale rate, failed backups) go to the owner by **email**
+- Daily database backup is copied off the VPS to a second server or the Hostinger backup plan, keeping at least 7 daily copies
+- Deploys run from GitHub Actions on merge to the main branch
 - The WhatsApp agent is a person; the site pre-fills the selected items and total in the message
 - Logistics $10 is added once to the order total
 - Hosting: Hostinger VPS (default)
@@ -48,7 +55,7 @@ Item costs 1,000 EGP (about $20 at a given rate):
 - **Delivery:** city picker covering Sanaa, Aden, Taiz, Ibb, Hodeidah, Mukalla and others, with the "ships within a week" promise shown clearly
 - **Trust:** a short "how ordering works" strip (choose, WhatsApp, send slip, we verify, we ship), the WhatsApp number on every page, and customer reviews later
 - **Payment page:** shows the cash wallet number, with the QR code once provided, and tells the customer to send the slip on WhatsApp
-- **Visual style:** warm earthy colours and subtle Yemeni geometric patterns (such as the Sanaa window designs); do not reuse the national flag or any official emblem
+- **Visual style (confirmed design, Phase 5):** marketplace-style website with a red header, white category strip and delivery bar, red as the main colour, light grey background and white cards; buytwo branding only; do not reuse the national flag or any official emblem
 - **WhatsApp button:** floating button on every page, opening a pre-filled message with the items, total and city
 
 (Localization details above are my suggestions and still need the owner's approval.)
