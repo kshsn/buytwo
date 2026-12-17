@@ -1,6 +1,6 @@
 # Epic 002 — Importers and Pricing
 
-**Status:** Not started
+**Status:** In progress (Amazon US-002 and US-007 are post-launch)
 **Phase:** 7 — Build
 
 ---
@@ -26,7 +26,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 - [ ] Network failure mid-run: last good data stays and the run is logged as failed
 - [ ] Run started while another is running: the second is skipped
 
-**Status:** [ ] Pending
+**Status:** [~] Partly done: parser and importer built and tested on real card HTML; sizes and exact stock are not on listing cards (needs product-page fetch), live run blocked: Noon resets connections from automated browsers (tested 2026-12-18 with Playwright Chromium and curl)
 
 ---
 
@@ -62,7 +62,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 - [ ] No Arabic title on the source page: item is saved hidden, not published with an English title
 - [ ] Same item filtered repeatedly: logged once per run
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
@@ -80,7 +80,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 - [ ] Rate service down: the last stored rate is used
 - [ ] Same price recomputed twice: identical result
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
@@ -99,7 +99,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 - [ ] Network failure during refresh: last good data kept and alert sent
 - [ ] Job fires twice for the same day: second run does not duplicate history
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
@@ -117,7 +117,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 - [ ] Alert channel unavailable: failure is still stored and shown on the admin health page
 - [ ] Same failure repeated within a run: one alert
 
-**Status:** [ ] Pending
+**Status:** [x] Done
 
 ---
 
