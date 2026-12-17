@@ -34,7 +34,7 @@ Item costs 1,000 EGP (about $20 at a given rate):
 ## Yemen localization (the site should feel familiar to Yemeni customers)
 - **Language:** clear Arabic with a warm, friendly Yemeni tone in short messages and buttons; avoid Egyptian slang even though the products come from Egypt
 - **Layout:** full RTL, large tap targets, light pages for slow mobile data; mobile-first, since most customers will arrive from WhatsApp, Facebook and Instagram
-- **Prices:** show USD with a SAR equivalent. Showing YER needs a decision, because Yemen has more than one exchange rate (Aden vs Sanaa); do not show YER until the rate is chosen
+- **Prices:** **USD only** (decided by owner); no SAR or YER shown, which also avoids the Aden vs Sanaa exchange-rate problem
 - **Categories:** put modest wear first (abayas, jalabiyas, thobes, hijabs, kids), then everyday clothing; add Ramadan, Eid and back-to-school seasonal banners
 - **Delivery:** city picker covering Sanaa, Aden, Taiz, Ibb, Hodeidah, Mukalla and others, with the "ships within a week" promise shown clearly
 - **Trust:** a short "how ordering works" strip (choose, WhatsApp, send slip, we verify, we ship), the WhatsApp number on every page, and customer reviews later
@@ -45,7 +45,6 @@ Item costs 1,000 EGP (about $20 at a given rate):
 (Localization details above are my suggestions and need your approval; the wallet provider names and exchange-rate choice are still open.)
 
 ## Open (non-blocking, decide in Phase 2)
-- Which exchange rate to use for YER, if shown at all
 - Admin panel scope: product import, order list, "slip verified" status
 - Out-of-stock handling when the source item disappears
 - Whether the order lives only in WhatsApp or is also logged in the site database
