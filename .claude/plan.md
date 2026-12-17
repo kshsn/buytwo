@@ -32,7 +32,7 @@ An Arabic-only (RTL), mobile-first online store for customers in Yemen, focused 
 | 5 | Flat $10 logistics may not cover bulky or heavy items (kids' items, strollers, etc.) | Medium / Medium | Decision needed: weight/size limits or higher fee for bulky items |
 | 6 | Source sites deliver within Egypt only, so someone must receive, check and ship parcels to Yemen | High / High | Need an Egypt receiving address/agent and a shipping partner to Yemen |
 | 7 | Fake or edited payment slips | Medium / High | Verify the money arrived in the wallet before buying, not just the image |
-| 8 | Product titles and descriptions are in English or Egyptian Arabic | High / Medium | Normalise titles to clear Arabic; translation step in the importer |
+| 8 | Product titles and descriptions are in English or Egyptian Arabic | High / Medium | Read the Arabic version of each source page and keep its title (no translation step); items with no Arabic title stay hidden |
 | 9 | One WhatsApp number can be reported or banned | Low / High | Keep a backup number; order data lives on the site, not only in chat |
 | 10 | Sizes differ between brands; wrong size leads to returns | High / Medium | Size guide on every product; 10-day return policy (customer pays shipping) |
 
