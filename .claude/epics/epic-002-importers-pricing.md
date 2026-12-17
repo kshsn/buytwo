@@ -30,7 +30,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 
 ---
 
-### US-002 — Amazon Egypt importer
+### US-002 — Amazon Egypt importer (after launch, once Noon is stable)
 **As an** admin, **I want to** import women's and kids' categories from Amazon Egypt **so that** the range grows beyond Noon.
 
 #### Acceptance Criteria
@@ -48,18 +48,18 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 
 ---
 
-### US-003 — Automatic filters and Arabic title normalisation
-**As an** admin, **I want to** have unsuitable items filtered and titles turned into clear Arabic **so that** auto-published items are fit to sell.
+### US-003 — Automatic filters and Arabic source titles
+**As an** admin, **I want to** have unsuitable items filtered and titles taken from the shop's Arabic page **so that** auto-published items are fit to sell.
 
 #### Acceptance Criteria
 - [ ] Given an item with no price, no image or a blocked keyword (list in config), when imported, then it is not published and the reason is logged
-- [ ] Given an English or Egyptian-Arabic title, when imported, then the stored title is clear Arabic (Modern Standard, Yemeni-friendly)
+- [ ] Given a source product, when imported, then the title comes from the shop's Arabic page and is stored unchanged (no translation step)
 - [ ] Given the blocked keyword list changes in config, when the next import runs, then the new list is used
 
 #### Edge Cases
 - [ ] Empty title: item rejected
 - [ ] Unauthenticated edit of the keyword list: not possible outside server config
-- [ ] Translation service unavailable: item is saved hidden, not published with an English title
+- [ ] No Arabic title on the source page: item is saved hidden, not published with an English title
 - [ ] Same item filtered repeatedly: logged once per run
 
 **Status:** [ ] Pending
@@ -90,6 +90,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 #### Acceptance Criteria
 - [ ] Given the schedule (default 06:00 Cairo, configurable), when it fires, then today's EGP-to-USD rate is fetched first and stored with its date, then prices and stock are refreshed
 - [ ] Given a product no longer exists at the source, when the refresh runs, then it is hidden
+- [ ] Given about 500 products from one source, when the refresh runs, then it finishes within 1 hour
 - [ ] Given the rate fetch fails, when the job runs, then yesterday's rate is kept and the admin gets an alert
 
 #### Edge Cases
@@ -106,7 +107,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 **As an** admin, **I want to** be alerted when an importer fails **so that** I can act the same day.
 
 #### Acceptance Criteria
-- [ ] Given an importer run fails, when it ends, then an alert with source name and error is sent within 5 minutes
+- [ ] Given an importer run fails, when it ends, then an email alert with source name and error is sent to the owner within 5 minutes
 - [ ] Given a failed run, when the store is viewed, then products from the last good run are still shown
 - [ ] Given 3 consecutive failures, when detected, then the alert is marked as repeated
 
