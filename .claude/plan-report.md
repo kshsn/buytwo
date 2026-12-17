@@ -16,21 +16,17 @@ A customer fills a cart. The site saves the order and opens one pre-filled Whats
 **Price lock:** an order keeps the price shown when the WhatsApp message was sent. Later source price rises are absorbed by buytwo.
 
 ## Epic Breakdown
+Phase 4 grouped the 11 planned epics into 5 (see `.claude/epics/`).
+
 | Epic | Description | Effort |
 |------|-------------|--------|
-| 1. Foundation | Project setup, hosting on Hostinger VPS, deployment pipeline | Small |
-| 2. Catalog data | Product data model, price history, admin hide/unhide | Medium |
-| 3. Noon importer | Import women's and kids' categories from Noon Egypt | Large |
-| 4. Amazon importer | Import women's and kids' categories from Amazon Egypt | Large |
-| 5. Pricing and refresh | Margin rules, USD rate check, morning refresh job | Medium |
-| 6. Storefront | Arabic RTL home, categories, product page, size guide | Large |
-| 7. Cart and WhatsApp | Cart, 2+ item discount rule, WhatsApp order message | Medium |
-| 8. Orders and admin | Order records, status tracking, admin order list | Medium |
-| 9. Yemen localization | City picker, how-it-works strip, payment page, seasonal banners | Small |
-| 10. Launch hardening | Monitoring, importer alerts, backups, security | Medium |
-| 11. More sources | Jumia, Dress Code, Defacto and others, one importer each | Large (repeating) |
+| 001 Foundation and catalog | Setup, deploy pipeline, product data model with price history, admin hide/unhide, images on our storage | Medium |
+| 002 Importers and pricing | Noon importer (launch), filters and Arabic source titles, pricing engine, morning refresh with rate check, alerts; Amazon after launch; more sources post-launch | Large |
+| 003 Storefront for Yemen | Arabic RTL website: home, categories, kids age filter, product page with size guide, search, city picker, payment page, banners, WhatsApp button | Large |
+| 004 Cart, WhatsApp and orders | Cart, 2+ item rule, saved order with name, phone, city and locked prices, one WhatsApp message, return policy | Medium |
+| 005 Admin and operations | Login, accounts, order list and statuses (with overdue flag), returns, rate and importer health, bulk hide, backups, monitoring, security | Large |
 
-Delivery order: 1, 2, 5, 3, 6, 7, 8, 9, 4, 10 (launch with Noon, then add Amazon), then 11 per source.
+Delivery order: 001, 002 (Noon), 003, 004, 005, then Amazon and the other sources after launch.
 
 ## Key Decisions
 - Arabic-only RTL site; USD-only prices (no SAR or YER)
@@ -42,7 +38,8 @@ Delivery order: 1, 2, 5, 3, 6, 7, 8, 9, 4, 10 (launch with Noon, then add Amazon
 - Product images copied to our own storage, not hotlinked
 - Wallet number and QR code kept in config, never in the public repo
 - Returns accepted within 10 days if the customer pays return shipping
-- Launch with Noon first, then Amazon; hosting on Hostinger VPS
+- Launch with Noon only (about 500 items), then Amazon, then the other sources; hosting on Hostinger VPS
+- Alerts by email; backups copied off the VPS to a second server or the Hostinger backup plan
 
 ## Risks & Mitigations
 | Risk | Mitigation |
@@ -54,7 +51,7 @@ Delivery order: 1, 2, 5, 3, 6, 7, 8, 9, 4, 10 (launch with Noon, then add Amazon
 | Flat $10 may not cover bulky or heavy kids' items | Owner to decide size/weight limits or a higher fee |
 | Source sites deliver only inside Egypt | Egypt receiving address or agent and a Yemen shipping partner needed |
 | Fake or edited payment slips | Confirm money arrived in the wallet before buying |
-| Titles and descriptions in English or Egyptian Arabic | Normalise to clear Arabic in the importer |
+| Titles may come in English | Read the Arabic version of each source page and keep its title; items with no Arabic title stay hidden |
 | WhatsApp number banned or reported | Backup number; orders saved on the site |
 | Wrong sizes lead to returns | Size guide on every product; 10-day return policy |
 
@@ -65,7 +62,7 @@ Delivery order: 1, 2, 5, 3, 6, 7, 8, 9, 4, 10 (launch with Noon, then add Amazon
 - Mobile apps (website only)
 - Customer accounts and reviews at launch (reviews later)
 - Delivery tracking inside the site
-- Importer sources other than Amazon and Noon until after launch
+- Importer sources other than Noon until after launch
 
 ## Success Criteria
 - A customer can browse, fill a cart and send an order on WhatsApp in under 3 minutes on a mobile phone
