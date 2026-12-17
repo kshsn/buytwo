@@ -5,7 +5,9 @@ Sell products from Egypt to customers in Yemen via an Arabic website. Orders are
 
 ## Confirmed
 - Brand/site name: **buytwo**
-- Sources: **Amazon Egypt and Noon Egypt only**
+- Sources (all Egyptian): **Amazon Egypt, Noon Egypt, Jumia Egypt, American Eagle Egypt, Defacto Egypt, Dress Code, Brantu, Style Treasure, Mitcha, Merchant app**
+  - Launch with Amazon + Noon; add the rest as importers in later epics (one importer per source, each can break independently)
+  - Mitcha and Merchant are app-first, so import may need manual entry instead of link paste
 - Language: **Arabic only** (RTL)
 - Display currency: **USD**, converted from EGP using a USD rate
 - Pricing: **original price + 80% margin** per item
@@ -29,7 +31,21 @@ Item costs 1,000 EGP (about $20 at a given rate):
 - 1 item: $20 x 1.8 + $10 = $46
 - 2 items (both 1,000 EGP): $20 x 1.2 x 2 + $10 = $58
 
+## Yemen localization (the site should feel familiar to Yemeni customers)
+- **Language:** clear Arabic with a warm, friendly Yemeni tone in short messages and buttons; avoid Egyptian slang even though the products come from Egypt
+- **Layout:** full RTL, large tap targets, light pages for slow mobile data; mobile-first, since most customers will arrive from WhatsApp, Facebook and Instagram
+- **Prices:** show USD with a SAR equivalent. Showing YER needs a decision, because Yemen has more than one exchange rate (Aden vs Sanaa); do not show YER until the rate is chosen
+- **Categories:** put modest wear first (abayas, jalabiyas, thobes, hijabs, kids), then everyday clothing; add Ramadan, Eid and back-to-school seasonal banners
+- **Delivery:** city picker covering Sanaa, Aden, Taiz, Ibb, Hodeidah, Mukalla and others, with the "ships within a week" promise shown clearly
+- **Trust:** a short "how ordering works" strip (choose, WhatsApp, send slip, we verify, we ship), the WhatsApp number on every page, and customer reviews later
+- **Payment page:** shows the cash wallet number, with the QR code once provided, and tells the customer to send the slip on WhatsApp
+- **Visual style:** warm earthy colours and subtle Yemeni geometric patterns (such as the Sanaa window designs); do not reuse the national flag or any official emblem
+- **WhatsApp button:** floating button on every page, opening a pre-filled message with the items, total and city
+
+(Localization details above are my suggestions and need your approval; the wallet provider names and exchange-rate choice are still open.)
+
 ## Open (non-blocking, decide in Phase 2)
+- Which exchange rate to use for YER, if shown at all
 - Admin panel scope: product import, order list, "slip verified" status
 - Out-of-stock handling when the source item disappears
 - Whether the order lives only in WhatsApp or is also logged in the site database
