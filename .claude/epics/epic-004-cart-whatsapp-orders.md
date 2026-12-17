@@ -52,12 +52,13 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 **As a** customer, **I want to** send my order on WhatsApp **so that** an agent can take my payment slip.
 
 #### Acceptance Criteria
-- [ ] Given a cart and a chosen city, when "send" is tapped, then an order with a unique number and locked item prices, total and city is saved before WhatsApp opens
+- [ ] Given a cart, a name, a phone number and a chosen city, when "send" is tapped, then an order with a unique number, the name, phone, city, locked item prices and total is saved before WhatsApp opens
 - [ ] Given the order saved, when WhatsApp opens, then one click-to-chat message contains items, sizes, total, city and order number
 - [ ] Given the order is saved, when later prices change, then the order keeps its locked prices
 
 #### Edge Cases
-- [ ] No city chosen: the picker is shown and sending is blocked
+- [ ] No city, name or phone entered: the missing field is highlighted and sending is blocked
+- [ ] Phone number not in a valid format: an Arabic error is shown and sending is blocked
 - [ ] No login needed
 - [ ] Network failure on save: WhatsApp does not open and the cart is kept with a retry message
 - [ ] Send tapped twice within 10 seconds: one order, not two
