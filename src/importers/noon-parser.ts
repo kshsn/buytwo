@@ -5,8 +5,8 @@ const SKU = /\/(Z[0-9A-Z]{10,}Z)\/p\//;
 
 function decode(s: string): string {
   return s
-    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim(); // &amp; last: no double decoding
 }
 
 // Reads product cards from a Noon Egypt (Arabic) listing page.
