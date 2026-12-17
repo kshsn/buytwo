@@ -126,13 +126,31 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 #### Acceptance Criteria
 - [ ] Given any page, when viewed, then a floating WhatsApp button opens click-to-chat to the configured number with a pre-filled Arabic greeting
 - [ ] Given the text in buttons and messages, when reviewed, then it is clear Arabic with a Yemeni tone and no Egyptian slang
-- [ ] Given the theme, when reviewed, then it uses warm earthy colours and geometric patterns, with no national flag
+- [ ] Given the theme, when reviewed, then it matches the confirmed Phase 5 design (red header, category strip, delivery bar, red main colour, light grey background, white cards), with no national flag
 
 #### Edge Cases
 - [ ] WhatsApp number missing in config: button hidden and error logged
 - [ ] No login needed
 - [ ] WhatsApp not installed: the link falls back to the web WhatsApp page
 - [ ] Button tapped twice: opens one chat window
+
+**Status:** [ ] Pending
+
+---
+
+### US-008 — Product search
+**As a** customer, **I want to** search products by Arabic words **so that** I find an item without browsing categories.
+
+#### Acceptance Criteria
+- [ ] Given the search box on any page, when an Arabic word is submitted, then visible products whose title matches are listed with image, title and USD price
+- [ ] Given a hidden product that matches, when searching, then it is not listed
+- [ ] Given a search with no matches, when submitted, then an Arabic "no results" message with category links is shown
+
+#### Edge Cases
+- [ ] Empty search: nothing is searched and the box is highlighted
+- [ ] No login needed
+- [ ] Network failure: an Arabic retry message is shown
+- [ ] Search submitted twice quickly: one result list, no duplicate rows
 
 **Status:** [ ] Pending
 
