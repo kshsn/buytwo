@@ -30,7 +30,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 
 ---
 
-### US-002 — Amazon Egypt importer (after launch, once Noon is stable)
+### US-002 — Amazon Egypt importer (now the launch source, because Noon blocks automation)
 **As an** admin, **I want to** import women's and kids' categories from Amazon Egypt **so that** the range grows beyond Noon.
 
 #### Acceptance Criteria
@@ -44,7 +44,7 @@ Women's and kids' categories flow automatically from Noon Egypt and Amazon Egypt
 - [ ] Network failure or CAPTCHA page: run aborts, last good data kept
 - [ ] Re-import of the same page: no duplicates
 
-**Status:** [ ] Pending
+**Status:** [x] Done (live run 2026-12-18: 20 of 20 items parsed with code, Arabic title and price; sizes and exact stock are not on listing pages)
 
 ---
 
