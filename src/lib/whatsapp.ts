@@ -1,0 +1,8 @@
+// Click-to-chat link. wa.me falls back to WhatsApp Web when the app is missing.
+export function whatsappLink(number: string | undefined, text: string): string | null {
+  const digits = (number ?? "").replace(/\D/g, "");
+  if (digits.length < 8) return null;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
+export const GREETING = "مرحبًا buytwo، أريد المساعدة في طلب.";
