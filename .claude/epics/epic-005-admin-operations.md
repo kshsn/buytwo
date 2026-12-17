@@ -55,6 +55,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Given a new order, when the slip arrives on WhatsApp, then the admin sets "slip received"
 - [ ] Given "slip received", when the admin confirms the money is in the wallet, then it can be set to "verified"; "bought" cannot be set before "verified"
 - [ ] Given each status change, when saved, then the time and admin are recorded
+- [ ] Given an order verified more than 6 days ago and not yet shipped, when the list opens, then it is marked "overdue" and can be filtered
 
 #### Edge Cases
 - [ ] Empty or unknown status value: rejected
@@ -124,7 +125,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 **As an** owner, **I want to** have backups, uptime monitoring and hardened security **so that** orders are never lost and the site stays safe.
 
 #### Acceptance Criteria
-- [ ] Given the schedule, when it runs daily, then a database backup is stored off the server and a restore test is documented as passing
+- [ ] Given the schedule, when it runs daily, then a database backup is copied off the VPS to a second server or the Hostinger backup plan (at least 7 daily copies kept) and a restore test is documented as passing
 - [ ] Given the site goes down, when monitoring checks every 5 minutes, then the owner is alerted
 - [ ] Given the repo and the public site, when inspected, then the wallet number and keys are only in server config, and the site uses HTTPS with security headers
 
@@ -133,6 +134,42 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Unauthenticated request to backups or config: denied
 - [ ] Network failure uploading a backup: retried and alerted if still failing
 - [ ] Two backups at once: second skipped
+
+**Status:** [ ] Pending
+
+---
+
+### US-008 — Create admin accounts
+**As an** owner, **I want to** create admin accounts from the server **so that** only people I choose can log in.
+
+#### Acceptance Criteria
+- [ ] Given a server command with a username and password, when run, then an admin account is created with a hashed password
+- [ ] Given an existing username, when the command runs again, then no duplicate is created and the owner is told
+- [ ] Given the public site, when inspected, then no page or URL can create an admin account
+
+#### Edge Cases
+- [ ] Empty or too-short password: rejected with a reason
+- [ ] Command run by someone without server access: not possible
+- [ ] Database unavailable: no partial account is saved
+- [ ] Command run twice at once: one account
+
+**Status:** [ ] Pending
+
+---
+
+### US-009 — Record a return request
+**As an** admin, **I want to** record a return request on an order **so that** I can honour the 10-day return policy.
+
+#### Acceptance Criteria
+- [ ] Given a shipped order, when the admin records a return request, then the order shows "return requested" with the date
+- [ ] Given more than 10 days since delivery, when a return is recorded, then the admin sees a warning that the policy period has passed
+- [ ] Given a return request, when viewed, then it shows that the customer pays the return shipping
+
+#### Edge Cases
+- [ ] Order not yet shipped: return cannot be recorded
+- [ ] Not logged in: rejected
+- [ ] Network failure: no partial state
+- [ ] Return recorded twice: one entry
 
 **Status:** [ ] Pending
 
