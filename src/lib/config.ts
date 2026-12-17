@@ -14,6 +14,10 @@ const schema = z.object({
   ALERT_EMAIL_TO: z.string().optional(),
   SMTP_URL: z.string().optional(),
   ENABLED_SOURCES: z.string().default("amazon"), // comma list: amazon, noon
+  DB_POOL_MAX: z.coerce.number().int().positive().optional(),
+  PAYMENT_QR_URL: z.string().optional(),
+  RETURN_DAYS: z.coerce.number().int().positive().default(10),
+  BANNERS: z.string().default("[]"), // JSON: [{"text","start","end","image?"}]
   REFRESH_CRON: z.string().default("0 6 * * *"),
 });
 
