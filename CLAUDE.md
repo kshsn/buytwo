@@ -1,0 +1,37 @@
+# buytwo — CLAUDE.md
+
+## Status
+- **Current Phase:** 1 (Requirements, awaiting /clarify)
+- **Last Completed Phase:** —
+- **Last Completed Epic:** —
+- **Deployment Status:** IN PROGRESS
+
+## Summary
+Arabic-only (RTL) storefront selling products to customers in Yemen, sourced from Amazon Egypt and Noon Egypt. Customer picks an item, is redirected to WhatsApp, an agent requests the payment slip, we verify payment, then ship within a week.
+
+## Session Start Checklist
+1. Read this file
+2. Read `.claude/requirements.md`
+3. Ask: "Ready to continue Phase [N]?"
+
+## Phase Progress
+- [ ] Phase 1 — Requirements (draft written, /clarify pending)
+- [ ] Phase 2 — Planning
+- [ ] Phase 3 — Plan Report
+- [ ] Phase 4 — Epics & Stories
+- [ ] Phase 5 — Figma Design
+- [ ] Phase 6 — Tech Stack
+- [ ] Phase 7 — Build
+- [ ] Phase 8 — Testing
+- [ ] Phase 9 — Deploy
+- [ ] Phase 10 — Report
+
+## Tech Stack
+*(Filled in during Phase 6)*
+
+## GitHub Repo
+- URL: https://github.com/kshsn/buytwo
+- Default Branch: main
+
+## Notes
+- Commit one file at a time.
