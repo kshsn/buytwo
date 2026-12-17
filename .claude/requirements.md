@@ -13,7 +13,7 @@ Sell products from Egypt to customers in Yemen via an Arabic website. Orders are
 - Pricing: **original price + 80% margin** per item
 - Multi-buy: if an order has **any two items** (different items allowed), the margin drops to **20%**
 - Logistics: **$10 per order**
-- Prices refresh **every 24 hours** (price and USD rate)
+- Prices refresh **every morning**: the system checks **today's EGP-to-USD rate** first, then refreshes prices and stock
 - Payment: **cash wallet** (number kept in config, not in the public repo); a QR code will be supplied later
 - Flow: browse -> choose item -> redirect to WhatsApp -> agent asks for the payment slip -> we verify payment -> ship within **1 week**
 - Legal: owner **accepts the risk** of reusing Amazon/Noon data and images
