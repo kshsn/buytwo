@@ -17,11 +17,15 @@ Sell products from Egypt to customers in Yemen via an Arabic website. Orders are
 - Payment: **cash wallet** (number kept in config, not in the public repo); a QR code will be supplied later
 - Flow: browse -> choose item -> redirect to WhatsApp -> agent asks for the payment slip -> we verify payment -> ship within **1 week**
 - Legal: owner **accepts the risk** of reusing Amazon/Noon data and images
+- **Cart:** customers add items to a cart; the site shows the total (with the 20% margin when the cart has 2+ items) and sends **one WhatsApp message** with the whole order
+- **Orders are saved by the site:** every WhatsApp redirect creates an order record that can be listed, searched and marked (slip verified, shipped)
+- **Price lock:** the customer pays the price shown when the message was sent; later source price rises are absorbed by buytwo, and an out-of-stock item is refunded or replaced
+- **Catalog:** whole women's and kids' categories are imported **automatically** from the sources (thousands of items), refreshed every 24 hours; imported items go **live automatically** with no approval step, and an admin can hide items afterwards
+- **Returns:** the customer can return an item within **10 days** if the customer pays the return shipping
 
 ## Working assumptions (shout if wrong)
 - The 20% margin applies to **all items** in an order of 2 or more items, not only the second
 - USD rate is fetched automatically each 24h with the prices
-- Products are added by pasting an Amazon Egypt or Noon Egypt link; a daily job refreshes price and availability
 - The WhatsApp agent is a person; the site pre-fills the selected items and total in the message
 - Logistics $10 is added once to the order total
 - Hosting: Hostinger VPS (default)
@@ -47,9 +51,16 @@ Item costs 1,000 EGP (about $20 at a given rate):
 - **Visual style:** warm earthy colours and subtle Yemeni geometric patterns (such as the Sanaa window designs); do not reuse the national flag or any official emblem
 - **WhatsApp button:** floating button on every page, opening a pre-filled message with the items, total and city
 
-(Localization details above are my suggestions and need your approval; the wallet provider names and exchange-rate choice are still open.)
+(Localization details above are my suggestions and still need the owner's approval.)
 
-## Open (non-blocking, decide in Phase 2)
-- Admin panel scope: product import, order list, "slip verified" status
-- Out-of-stock handling when the source item disappears
-- Whether the order lives only in WhatsApp or is also logged in the site database
+## Open Questions
+### Resolved (/clarify, 2026-12-17)
+- Several items per order: cart, one WhatsApp message
+- Order record: the site saves every order
+- Out-of-stock / price change after ordering: price locked at order
+- Catalog size and curation: whole categories imported automatically, live with no approval
+- Returns: within 10 days, customer pays return shipping
+### Deferred
+- Admin panel scope beyond order list and hiding items: decide in Phase 2 planning
+- Who pays for a wrong or damaged item sent by buytwo (not stated; assumed buytwo): confirm before launch
+- Exact categories to import per source: decide when each importer is built
