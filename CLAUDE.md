@@ -1,10 +1,10 @@
 # buytwo — CLAUDE.md
 
 ## Status
-- **Current Phase:** 9 (Deploy: running privately on the VPS; domain, HTTPS, WhatsApp number, first import and admin account still to do)
+- **Current Phase:** 9 (Deploy: running privately; still needs domain + HTTPS, WhatsApp number, admin account, daily import source)
 - **Last Completed Phase:** 8 (Testing: 134 unit + 12 e2e pass)
 - **Last Completed Epic:** 005 (Admin and operations; US-007 awaits real-server checks)
-- **Deployment Status:** DEPLOYED PRIVATELY on the VPS (127.0.0.1:3130, no domain or HTTPS, no products or rate yet). Not PRODUCTION.
+- **Deployment Status:** DEPLOYED PRIVATELY on the VPS (127.0.0.1:3130, no domain or HTTPS). 498 Amazon products imported from the owner PC; the server cannot import (Amazon blocks it). Smoke test passed. Not PRODUCTION.
 
 ## Summary
 Arabic-only (RTL) storefront selling products to customers in Yemen, sourced from Amazon Egypt and Noon Egypt. Customer picks an item, is redirected to WhatsApp, an agent requests the payment slip, we verify payment, then ship within a week.
