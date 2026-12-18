@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/empty-state";
 import { GridSkeleton } from "@/components/grid-skeleton";
 import { Pagination } from "@/components/pagination";
 import { ProductGrid } from "@/components/product-grid";
+import { PageHero } from "@/components/page-hero";
 import { getDb } from "@/server/db";
 import { listProducts, rulesFromEnv } from "@/server/storefront";
 
@@ -43,7 +44,7 @@ async function SearchContent({ searchParams }: Props) {
 export default function SearchPage(props: Props) {
   return (
     <div>
-      <h1 className="mb-3 text-2xl font-bold">نتائج البحث</h1>
+      <PageHero title="نتائج البحث" />
       <Suspense fallback={<GridSkeleton />}>
         <SearchContent {...props} />
       </Suspense>
