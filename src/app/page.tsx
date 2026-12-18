@@ -6,6 +6,7 @@ import { CategoryRail } from "@/components/category-rail";
 import { EmptyState } from "@/components/empty-state";
 import { GridSkeleton } from "@/components/grid-skeleton";
 import { ProductGrid } from "@/components/product-grid";
+import { COLLECTIONS } from "@/lib/collections";
 import { CATEGORIES } from "@/lib/categories";
 import { getDb } from "@/server/db";
 import { categoryCovers, listProducts, rulesFromEnv } from "@/server/storefront";
@@ -24,6 +25,9 @@ async function Shelves() {
       c, items: (await listProducts(db, { category: c.slug }, rules)).items.slice(0, 8),
     })),
   );
+  const shelves = await Promise.all(
+    COLLECTIONS.map(async (c) => ({ c, items: (await listProducts(db, { collection: c.slug }, rules)).items.slice(0, 8) })),
+  );
   return (
     <>
       <CategoryCircles covers={covers} />
@@ -31,7 +35,8 @@ async function Shelves() {
         <h2 id="popular" className="mb-3 text-xl font-bold">الأكثر طلبًا</h2>
         <ProductGrid items={items.slice(0, 8)} />
       </section>
-      {rails.map((r) => <CategoryRail key={r.c.slug} slug={r.c.slug} name={r.c.name} items={r.items} />)}
+      {shelves.map((s) => <CategoryRail key={s.c.slug} href={`/collection/${s.c.slug}`} name={s.c.name} items={s.items} />)}
+      {rails.map((r) => <CategoryRail key={r.c.slug} href={`/category/${r.c.slug}`} name={r.c.name} items={r.items} />)}
     </>
   );
 }
