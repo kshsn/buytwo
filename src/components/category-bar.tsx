@@ -7,7 +7,7 @@ import { CategoryMenu } from "./category-menu";
 // (as many as fit; the full list is always inside the mega menu).
 export function CategoryBar() {
   return (
-    <nav aria-label="الأقسام" className="relative border-t border-white/15 bg-ink">
+    <nav aria-label="الأقسام" className="relative border-t border-white/10 bg-[#120f3a]">
       <div className="mx-auto flex max-w-6xl items-center px-1 text-sm font-semibold text-white">
         <CategoryMenu />
         <ul className="flex h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1 overflow-hidden">
