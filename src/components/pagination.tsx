@@ -16,7 +16,7 @@ export function Pagination({ page, pages, hrefFor }: PaginationProps) {
           key={n}
           href={hrefFor(n)}
           aria-current={n === page ? "page" : undefined}
-          className={`plain flex h-11 min-w-11 items-center justify-center rounded border px-3 ${n === page ? "border-brand bg-brand text-white" : "border-line bg-white"}`}
+          className={`plain flex h-11 min-w-11 items-center justify-center rounded-full border px-3 ${n === page ? "border-brand bg-brand text-white shadow-md shadow-brand/30" : "border-line bg-white"}`}
         >
           {n}
         </Link>
