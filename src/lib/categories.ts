@@ -4,6 +4,7 @@
 export type Guide = "women" | "men" | "kids" | null;
 
 // A shortcut inside a category: shows products whose title contains `q`.
+// `q` may list alternative spellings separated by "|" (any one of them matches).
 export type SubCategory = { name: string; q: string };
 
 export type CategoryDef = {
@@ -16,7 +17,7 @@ export type CategoryDef = {
 };
 
 export const CATEGORIES: CategoryDef[] = [
-  { slug: "women", name: "نساء", guide: "women", ages: false, searches: [{ q: "فستان نسائي", max: 100 }, { q: "عباية نسائية", max: 100 }, { q: "حجاب وشالات نسائية", max: 100 }], subs: [{ name: "فساتين", q: "فستان" }, { name: "عبايات", q: "عباية" }, { name: "حجاب", q: "حجاب" }, { name: "شالات", q: "شال" }, { name: "طرح", q: "طرح" }, { name: "بلوزات", q: "بلوز" }, { name: "بناطيل", q: "بنطال" }, { name: "جاكيتات", q: "جاكيت" }, { name: "تنانير", q: "تنورة" }, { name: "أطقم", q: "طقم" }] },
+  { slug: "women", name: "نساء", guide: "women", ages: false, searches: [{ q: "فستان نسائي", max: 100 }, { q: "عباية نسائية", max: 100 }, { q: "حجاب وشالات نسائية", max: 100 }, { q: "جوارب نسائية", max: 60 }, { q: "كولون نسائي", max: 60 }, { q: "ملابس داخلية نسائية", max: 60 }, { q: "حمالة صدر نسائية", max: 60 }], subs: [{ name: "فساتين", q: "فستان" }, { name: "عبايات", q: "عباية" }, { name: "حجاب", q: "حجاب" }, { name: "شالات", q: "شال" }, { name: "طرح", q: "طرح" }, { name: "بلوزات", q: "بلوز" }, { name: "بناطيل", q: "بنطال" }, { name: "جاكيتات", q: "جاكيت" }, { name: "تنانير", q: "تنورة" }, { name: "أطقم", q: "طقم" }, { name: "جوارب", q: "جورب|جوارب|شراب" }, { name: "كولون وتيتس", q: "كولون|تيتس|ليجن" }, { name: "ملابس داخلية", q: "داخلي|كيلوت|بوكسر" }, { name: "حمالات صدر", q: "حمالة|حمالات|سوتيان|بدي" }] },
 
   { slug: "curve", name: "مقاسات كبيرة", guide: "women", ages: false, searches: [{ q: "ملابس نسائية مقاسات كبيرة", max: 60 }, { q: "فستان مقاس كبير", max: 60 }], subs: [{ name: "فساتين", q: "فستان" }, { name: "بلوزات", q: "بلوز" }, { name: "بناطيل", q: "بنطال" }, { name: "عبايات", q: "عباية" }] },
 
