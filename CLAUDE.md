@@ -1,8 +1,8 @@
 # buytwo — CLAUDE.md
 
 ## Status
-- **Current Phase:** 7 (Build, epics 001-005 built; admin pages and backups need a real-server check)
-- **Last Completed Phase:** 6 (Tech Stack, analyze clean)
+- **Current Phase:** 9 (Deploy, not started; needs server details, secrets and real settings)
+- **Last Completed Phase:** 8 (Testing: 134 unit + 12 e2e pass)
 - **Last Completed Epic:** 005 (Admin and operations; US-007 awaits real-server checks)
 - **Deployment Status:** IN PROGRESS
 
@@ -21,8 +21,8 @@ Arabic-only (RTL) storefront selling products to customers in Yemen, sourced fro
 - [x] Phase 4 — Epics & Stories
 - [x] Phase 5 — Design (in Claude, not Figma)
 - [x] Phase 6 — Tech Stack
-- [ ] Phase 7 — Build
-- [ ] Phase 8 — Testing
+- [x] Phase 7 — Build
+- [x] Phase 8 — Testing
 - [ ] Phase 9 — Deploy
 - [ ] Phase 10 — Report
 
@@ -31,7 +31,7 @@ Arabic-only (RTL) storefront selling products to customers in Yemen, sourced fro
 
 ## GitHub Repo
 - URL: https://github.com/kshsn/buytwo
-- Default Branch: main
+- Default Branch: master
 
 ## Notes
 - Commit one file at a time.
