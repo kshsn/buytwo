@@ -1,9 +1,9 @@
 # buytwo — CLAUDE.md
 
 ## Status
-- **Current Phase:** 7 (Build, epic 004 done; epic 005 in progress)
+- **Current Phase:** 7 (Build, epics 001-005 built; admin pages and backups need a real-server check)
 - **Last Completed Phase:** 6 (Tech Stack, analyze clean)
-- **Last Completed Epic:** 004 (Cart, orders, WhatsApp message)
+- **Last Completed Epic:** 005 (Admin and operations; US-007 awaits real-server checks)
 - **Deployment Status:** IN PROGRESS
 
 ## Summary
