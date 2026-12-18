@@ -20,6 +20,10 @@ describe("readStoredImage", () => {
   it("returns null for a missing image", async () => {
     expect(await readStoredImage(dir, "b".repeat(32) + ".webp")).toBeNull();
   });
+  it("returns a high-quality image named hq-<hash>", async () => {
+    await writeFile(path.join(dir, "hq-" + good), "big");
+    expect((await readStoredImage(dir, "hq-" + good))?.toString()).toBe("big");
+  });
   it("refuses path traversal", async () => {
     expect(await readStoredImage(dir, "../" + good)).toBeNull();
   });
