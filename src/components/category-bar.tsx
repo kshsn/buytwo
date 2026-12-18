@@ -1,18 +1,22 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
+import { CategoryMenu } from "./category-menu";
 
-// Horizontal scrolling menu under the header, like a marketplace category bar.
+// Menu bar under the header: the "الأقسام" mega menu button, then the main categories
+// (as many as fit; the full list is always inside the mega menu).
 export function CategoryBar() {
   return (
-    <nav aria-label="الأقسام" className="border-t border-white/15 bg-ink">
-      <ul className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 text-sm font-semibold text-white">
-        <li><Link href="/" className="inline-flex items-center whitespace-nowrap px-3">الرئيسية</Link></li>
-        {CATEGORIES.map((c) => (
-          <li key={c.slug}>
-            <Link href={`/category/${c.slug}`} className="inline-flex items-center whitespace-nowrap px-3">{c.name}</Link>
-          </li>
-        ))}
-      </ul>
+    <nav aria-label="الأقسام" className="relative border-t border-white/15 bg-ink">
+      <div className="mx-auto flex max-w-6xl items-center px-1 text-sm font-semibold text-white">
+        <CategoryMenu />
+        <ul className="flex h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1 overflow-hidden">
+          {CATEGORIES.slice(0, 7).map((c) => (
+            <li key={c.slug} className="hidden md:block">
+              <Link href={`/category/${c.slug}`} className="inline-flex items-center whitespace-nowrap px-3">{c.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }
