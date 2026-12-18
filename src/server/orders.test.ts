@@ -30,9 +30,9 @@ describe("createOrder", () => {
     expect(r.ok && r.order.totalCents).toBe(4000);
     expect(r.ok && r.order.items[0].unitCents).toBe(3000);
   });
-  it("two different items: $24 each + $10 once = $58", async () => {
+  it("two equal items: $30 + $24 + $10 once = $64", async () => {
     const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("2"), items: [{ productId: a, size: "", quantity: 1 }, { productId: b, size: "", quantity: 1 }] });
-    expect(r.ok && r.order.totalCents).toBe(5800);
+    expect(r.ok && r.order.totalCents).toBe(6400);
   });
   it("the same key twice gives one order", async () => {
     const input = { ...who, idempotencyKey: key("3"), items: [{ productId: a, size: "", quantity: 1 }] };
