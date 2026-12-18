@@ -9,13 +9,13 @@
   --color-line: #e3e3e3;
   --color-ink: #1f1f1f;
   --color-muted: #5f5f5f;
-  --color-page: #f3f3f3;
+  --color-page: #fff6f4;
   --color-wa: #1e7b4f;
   --font-sans: var(--font-cairo), system-ui, sans-serif;
 }
 
 body {
-  background: var(--color-page);
+  background: linear-gradient(180deg, #ffe9e6 0, var(--color-page) 280px, #fffdfc 100%) fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
