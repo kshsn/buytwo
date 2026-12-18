@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { EmptyState } from "@/components/empty-state";
 import { GridSkeleton } from "@/components/grid-skeleton";
+import { PageHero } from "@/components/page-hero";
 import { Pagination } from "@/components/pagination";
 import { ProductGrid } from "@/components/product-grid";
 import { getCollection } from "@/lib/collections";
@@ -26,8 +27,7 @@ async function CollectionContent({ params, searchParams }: Props) {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">{col.name}</h1>
-      <p className="mb-4 text-sm text-muted">{col.blurb} · {data.total} منتجًا · الأسعار بالدولار الأمريكي</p>
+      <PageHero title={col.name} subtitle={`${col.blurb} · ${data.total} منتجًا · الأسعار بالدولار الأمريكي`} />
       {data.items.length === 0 ? (
         <EmptyState>{data.noRate ? "الأسعار قيد التحديث، عد بعد قليل." : "لا توجد منتجات في هذا القسم بعد."}</EmptyState>
       ) : (
