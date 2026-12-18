@@ -1,6 +1,6 @@
 # Epic 003 — Storefront for Yemen
 
-**Status:** Built, awaiting review
+**Status:** Done (two stories partly: see story notes)
 **Phase:** 7 — Build
 
 ---
