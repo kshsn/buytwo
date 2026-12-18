@@ -79,6 +79,29 @@ test.describe("flow 2: two items", () => {
   });
 });
 
+test.describe("mega menu", () => {
+  test("the categories menu opens, shows shortcuts with photos and filters the category page", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /الأقسام/ }).click();
+    const menu = page.locator("#mega-menu");
+    await expect(menu.getByRole("link", { name: "نساء", exact: true })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "فساتين" })).toBeVisible();
+    await menu.getByRole("link", { name: "فساتين" }).click();
+    await expect(page).toHaveURL(/\/category\/women\?q=/);
+    await expect(page.getByRole("heading", { name: /فساتين/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /فستان أحمر للسهرة/ })).toBeVisible();
+    await expect(page.locator("#mega-menu")).toHaveCount(0); // closes after choosing
+  });
+
+  test("Escape closes the menu", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /الأقسام/ }).click();
+    await expect(page.locator("#mega-menu")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#mega-menu")).toHaveCount(0);
+  });
+});
+
 test.describe("flow 3: admin handles an order", () => {
   test("wrong password is refused", async ({ page }) => {
     await page.goto("/admin/login");

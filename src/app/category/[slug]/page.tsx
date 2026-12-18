@@ -14,7 +14,7 @@ import { listProducts, rulesFromEnv } from "@/server/storefront";
 
 interface Props {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ ages?: string; page?: string }>;
+  searchParams: Promise<{ ages?: string; page?: string; q?: string }>;
 }
 
 async function CategoryContent({ params, searchParams }: Props) {
@@ -25,11 +25,14 @@ async function CategoryContent({ params, searchParams }: Props) {
   const sp = await searchParams;
   const ages = cat.ages ? parseAges(sp.ages) : [];
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
+  const q = (sp.q ?? "").trim().slice(0, 40);
+  const shortcut = cat.subs.find((s) => s.q === q)?.name;
   const base = `/category/${slug}`;
-  const data = await listProducts(getDb(), { category: slug, ages, page }, rulesFromEnv());
+  const data = await listProducts(getDb(), { category: slug, ages, page, q: q || undefined }, rulesFromEnv());
 
   const hrefFor = (n: number) => {
     const qs = new URLSearchParams();
+    if (q) qs.set("q", q);
     if (ages.length) qs.set("ages", ages.join(","));
     if (n > 1) qs.set("page", String(n));
     const s = qs.toString();
@@ -40,7 +43,7 @@ async function CategoryContent({ params, searchParams }: Props) {
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
       {cat.ages ? <AgeFilter base={base} selected={ages} /> : <div />}
       <div>
-        <h1 className="text-2xl font-bold">{cat.name}</h1>
+        <h1 className="text-2xl font-bold">{cat.name}{shortcut && ` · ${shortcut}`}</h1>
         <p className="mb-4 text-sm text-muted">{data.total} منتجًا · الأسعار بالدولار الأمريكي</p>
         {data.items.length === 0 ? (
           <EmptyState>
