@@ -64,9 +64,9 @@ test.describe("flow 2: two items", () => {
     await page.getByRole("radio", { name: "L", exact: true }).check({ force: true }); // the radio is visually hidden
     await page.getByRole("button", { name: "أضف إلى السلة" }).click();
     await page.goto("/cart");
-    await expect(page.getByText("$58.00")).toBeVisible(); // 2 x $24 + $10
+    await expect(page.getByText("$64.00")).toBeVisible(); // $30 + $24 + $10 shipping
     await fillCustomer(page);
-    expect((await send(page)).totalCents).toBe(5800);
+    expect((await send(page)).totalCents).toBe(6400);
   });
 
   test("the cart asks for name, phone and city before sending", async ({ page }) => {

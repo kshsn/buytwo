@@ -35,6 +35,9 @@ export function unitPriceCents(priceEgp: number, egpPerUsd: number, margin: numb
   return Math.round((priceEgp / egpPerUsd) * margin * 100);
 }
 
+// With 2+ pieces in the cart, the single most expensive piece keeps the single price and every
+// other piece (other items, or extra quantity) gets the lower multi price. So adding something to
+// a cart can never make the order cheaper. `unitCents` is the multi price; `lineCents` is exact.
 export function priceCart(
   lines: CartLine[],
   egpPerUsd: number,
@@ -43,14 +46,22 @@ export function priceCart(
   if (lines.length === 0) return null;
   const quantity = lines.reduce((n, l) => n + l.quantity, 0);
   const multi = quantity >= rules.multiThreshold;
-  const margin = multi ? rules.multiMargin : rules.singleMargin;
-  const priced: PricedLine[] = [];
+  const singles: number[] = [];
+  const multis: number[] = [];
   for (const l of lines) {
     if (!Number.isInteger(l.quantity) || l.quantity < 1) return null;
-    const unit = unitPriceCents(l.priceEgp, egpPerUsd, margin);
-    if (unit === null) return null;
-    priced.push({ unitCents: unit, quantity: l.quantity, lineCents: unit * l.quantity });
+    const single = unitPriceCents(l.priceEgp, egpPerUsd, rules.singleMargin);
+    const lower = unitPriceCents(l.priceEgp, egpPerUsd, rules.multiMargin);
+    if (single === null || lower === null) return null;
+    singles.push(single);
+    multis.push(lower);
   }
+  const top = multi ? singles.indexOf(Math.max(...singles)) : -1;
+  const priced: PricedLine[] = lines.map((l, i) => {
+    if (!multi) return { unitCents: singles[i], quantity: l.quantity, lineCents: singles[i] * l.quantity };
+    const extra = i === top ? singles[i] - multis[i] : 0;
+    return { unitCents: multis[i], quantity: l.quantity, lineCents: multis[i] * l.quantity + extra };
+  });
   const itemsCents = priced.reduce((n, l) => n + l.lineCents, 0);
   return {
     lines: priced,

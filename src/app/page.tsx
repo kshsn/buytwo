@@ -46,7 +46,7 @@ export default function Home() {
       <section className="rounded bg-ink p-6 text-center text-white sm:p-10">
         <h1 className="text-3xl font-extrabold">تسوّق من مصر ونوصّلها لك إلى اليمن</h1>
         <p className="mt-2 text-white/80">أزياء وأحذية وحقائب وجمال ومنزل. اطلب عبر واتساب، وتصلك خلال أسبوع من تأكيد الدفع.</p>
-        <p className="mt-3 inline-block rounded bg-brand px-4 py-1 text-sm font-bold">اطلب قطعتين أو أكثر ويقلّ سعر كل قطعة تلقائيًا</p>
+        <p className="mt-3 inline-block rounded bg-brand px-4 py-1 text-sm font-bold">اطلب أكثر من قطعة ويقلّ سعر القطع الإضافية تلقائيًا</p>
       </section>
 
       <Suspense fallback={<GridSkeleton />}>

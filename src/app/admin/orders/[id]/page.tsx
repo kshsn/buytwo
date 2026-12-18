@@ -39,7 +39,7 @@ async function Detail({ params }: Props) {
         {o.items.map((i) => (
           <li key={i.id} className="rounded border border-line bg-white p-3 text-sm">
             <p className="font-bold">{i.title}</p>
-            <p>الرمز: <bdi>{i.code}</bdi>{i.size && ` · المقاس: ${i.size}`} · الكمية {i.quantity} · {formatUsd(i.unitCents)}</p>
+            <p>الرمز: <bdi>{i.code}</bdi>{i.size && ` · المقاس: ${i.size}`} · الكمية {i.quantity} · {formatUsd(i.lineCents)}</p>
             {i.sourceUrl && <a href={i.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline text-brand underline">رابط المنتج</a>}
           </li>
         ))}

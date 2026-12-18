@@ -10,14 +10,28 @@ describe("pricing", () => {
     expect(c.totalCents).toBe(4000);
     expect(c.multiDiscountApplied).toBe(false);
   });
-  it("two different items: $24 each + $10 once = $58", () => {
+  it("two equal items: $30 + $24 + $10 once = $64", () => {
     const c = priceCart([{ priceEgp: 1000, quantity: 1 }, { priceEgp: 1000, quantity: 1 }], RATE)!;
-    expect(c.totalCents).toBe(5800);
+    expect(c.totalCents).toBe(6400);
     expect(c.multiDiscountApplied).toBe(true);
   });
-  it("quantity 2 of one item counts as 2+ items", () => {
+  it("quantity 2 of one item: first piece $30, second $24", () => {
     const c = priceCart([{ priceEgp: 1000, quantity: 2 }], RATE)!;
-    expect(c.totalCents).toBe(5800);
+    expect([c.lines[0].lineCents, c.totalCents]).toEqual([5400, 6400]);
+  });
+  it("only the most expensive piece keeps the single price", () => {
+    const c = priceCart([{ priceEgp: 100, quantity: 1 }, { priceEgp: 1000, quantity: 1 }], RATE)!;
+    expect(c.lines.map((l) => l.lineCents)).toEqual([240, 3000]);
+  });
+  it("adding a cheap item never makes the order cheaper", () => {
+    const one = priceCart([{ priceEgp: 5000, quantity: 1 }], RATE)!.totalCents;
+    const two = priceCart([{ priceEgp: 5000, quantity: 1 }, { priceEgp: 10, quantity: 1 }], RATE)!.totalCents;
+    expect(two).toBeGreaterThan(one);
+  });
+  it("adding a more expensive item never makes the order cheaper", () => {
+    const one = priceCart([{ priceEgp: 100, quantity: 1 }], RATE)!.totalCents;
+    const two = priceCart([{ priceEgp: 100, quantity: 1 }, { priceEgp: 5000, quantity: 1 }], RATE)!.totalCents;
+    expect(two).toBeGreaterThan(one);
   });
   it("going back to one item returns to x1.5", () => {
     expect(priceCart([{ priceEgp: 1000, quantity: 1 }], RATE)!.totalCents).toBe(4000);

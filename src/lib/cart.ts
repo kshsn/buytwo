@@ -31,15 +31,20 @@ export function removeLine(cart: CartLine[], productId: string, size: string): C
   return cart.filter((l) => !same(l, productId, size));
 }
 
-export type Totals = { itemsCents: number; logisticsCents: number; totalCents: number; multi: boolean; count: number };
+export type Totals = { itemsCents: number; logisticsCents: number; totalCents: number; multi: boolean; count: number; lineCents: number[] };
 
-// Any 2+ items in total (different items, or quantity 2) puts every line on the multi price.
+// Same rule as the server (priceCart): with 2+ pieces the most expensive piece stays at the single
+// price and every other piece is at the multi price.
 export function cartTotals(cart: CartLine[], logisticsCents = 1000, threshold = 2): Totals {
   const count = cart.reduce((n, l) => n + l.quantity, 0);
-  if (count === 0) return { itemsCents: 0, logisticsCents: 0, totalCents: 0, multi: false, count: 0 };
+  if (count === 0) return { itemsCents: 0, logisticsCents: 0, totalCents: 0, multi: false, count: 0, lineCents: [] };
   const multi = count >= threshold;
-  const itemsCents = cart.reduce((n, l) => n + (multi ? l.multiCents : l.singleCents) * l.quantity, 0);
-  return { itemsCents, logisticsCents, totalCents: itemsCents + logisticsCents, multi, count };
+  const top = multi ? cart.reduce((best, l, i) => (l.singleCents > cart[best].singleCents ? i : best), 0) : -1;
+  const lineCents = cart.map((l, i) =>
+    multi ? l.multiCents * l.quantity + (i === top ? l.singleCents - l.multiCents : 0) : l.singleCents * l.quantity,
+  );
+  const itemsCents = lineCents.reduce((n, c) => n + c, 0);
+  return { itemsCents, logisticsCents, totalCents: itemsCents + logisticsCents, multi, count, lineCents };
 }
 
 export function isValidCart(value: unknown): value is CartLine[] {
