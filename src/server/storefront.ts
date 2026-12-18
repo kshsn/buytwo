@@ -1,3 +1,4 @@
+import { collectionWhere, type CollectionSlug } from "@/lib/collections";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { loadConfig } from "@/lib/config";
 import { defaultRules, unitPriceCents, type PricingRules } from "@/lib/pricing";
@@ -22,7 +23,7 @@ export function rulesFromEnv(env: Record<string, string | undefined> = process.e
   }
 }
 
-export type ListQuery = { category?: string; ages?: string[]; q?: string; page?: number };
+export type ListQuery = { collection?: CollectionSlug; category?: string; ages?: string[]; q?: string; page?: number };
 
 // Visible products only, priced in USD from the latest stored rate.
 export async function listProducts(
@@ -37,6 +38,7 @@ export async function listProducts(
   const where = {
     visible: true,
     ...(query.category ? { category: query.category } : {}),
+    ...(query.collection ? collectionWhere(query.collection) : {}),
     ...(query.ages?.length ? { sizes: { hasSome: query.ages } } : {}),
     ...(query.q
       ? { OR: query.q.split("|").map((t) => t.trim()).filter(Boolean).map((t) => ({ title: { contains: t.replace(/[\\%_]/g, "\\$&"), mode: "insensitive" as const } })) }
@@ -46,7 +48,7 @@ export async function listProducts(
     db.product.count({ where }),
     db.product.findMany({
       where,
-      orderBy: [{ updatedAt: "desc" }, { id: "asc" }],
+      orderBy: query.collection === "top-rated" ? [{ rating: "desc" }, { reviewCount: "desc" }, { id: "asc" }] : query.collection ? [{ discountPct: "desc" }, { id: "asc" }] : [{ updatedAt: "desc" }, { id: "asc" }],
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
     }),
@@ -76,6 +78,13 @@ export async function getProductPage(db: PrismaClient, id: string, rules: Pricin
     code: p.sourceId,
     singleCents: single,
     multiCents: multi,
+    rating: p.rating ? Number(p.rating) : null,
+    reviewCount: p.reviewCount,
+    discountPct: p.discountPct,
+    // the old price in USD: the same margin applied to the shop's old price
+    oldSingleCents: p.discountPct ? Math.round((single * 100) / (100 - p.discountPct)) : null,
+    bullets: p.bullets,
+    specs: Array.isArray(p.specs) ? (p.specs as { label: string; value: string }[]) : [],
   };
 }
 
