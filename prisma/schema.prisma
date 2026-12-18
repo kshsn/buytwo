@@ -22,9 +22,19 @@ model Product {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
   history    PriceHistory[]
+  // from the source product page (see enrich-images)
+  rating       Decimal?  @db.Decimal(3, 2)
+  reviewCount  Int?
+  listPriceEgp Decimal?  @db.Decimal(12, 2)
+  discountPct  Int?
+  bullets      String[]
+  specs        Json?
+  enrichedAt   DateTime?
 
   @@unique([source, sourceId])
   @@index([category, visible])
+  @@index([discountPct])
+  @@index([rating])
 }
 
 model PriceHistory {

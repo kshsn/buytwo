@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COLLECTIONS } from "@/lib/collections";
 import { CATEGORIES } from "@/lib/categories";
 import { CategoryMenu } from "./category-menu";
 
@@ -10,7 +11,12 @@ export function CategoryBar() {
       <div className="mx-auto flex max-w-6xl items-center px-1 text-sm font-semibold text-white">
         <CategoryMenu />
         <ul className="flex h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1 overflow-hidden">
-          {CATEGORIES.slice(0, 7).map((c) => (
+          {COLLECTIONS.map((c) => (
+            <li key={c.slug} className="hidden md:block">
+              <Link href={`/collection/${c.slug}`} className="inline-flex items-center whitespace-nowrap rounded-full bg-brand px-3 py-1 transition-colors hover:bg-brand-dark">{c.name}</Link>
+            </li>
+          ))}
+          {CATEGORIES.slice(0, 5).map((c) => (
             <li key={c.slug} className="hidden md:block">
               <Link href={`/category/${c.slug}`} className="inline-flex items-center whitespace-nowrap rounded-full px-3 transition-colors hover:bg-white/15">{c.name}</Link>
             </li>

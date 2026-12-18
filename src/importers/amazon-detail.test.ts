@@ -26,3 +26,30 @@ describe("parseAmazonGallery", () => {
     expect(parseAmazonGallery("<html></html>")).toEqual([]);
   });
 });
+
+import { parseAmazonDetails } from "./amazon-detail";
+
+const page = `
+<span id="acrPopover" class="reviewCountTextLinkedHistogram noUnderline" title="4.4 من 5 نجوم"></span>
+<span id="acrCustomerReviewText" class="a-size-base">(1,234)</span>
+<span class="a-price a-text-price" data-a-strike="true"><span class="a-offscreen">جنيه‎1,299.00‎</span></span>
+<div id="productFactsDesktopExpander"><div class="a-section" role="list">
+<div class="a-fixed-left-grid product-facts-detail"><div class="a-fixed-left-grid-col a-col-left" style="x"><span style="y"><span class="a-color-base">الخامة</span></span></div>
+<div class="a-fixed-left-grid-col a-col-right"><span style="y"><span class="a-color-base">قطن &amp; بوليستر</span></span></div></div>
+</div>
+<ul class="a-unordered-list a-vertical a-spacing-small">
+<li><span class="a-list-item a-size-base a-color-base">قماش ناعم ومريح</span></li>
+<li><span class="a-list-item a-size-base a-color-base">قصة واسعة</span></li>
+</ul></div>`;
+
+describe("parseAmazonDetails", () => {
+  const d = parseAmazonDetails(page);
+  it("reads the rating and the review count", () => expect([d.rating, d.reviewCount]).toEqual([4.4, 1234]));
+  it("reads the old price", () => expect(d.listPriceEgp).toBe(1299));
+  it("reads the description lines", () => expect(d.bullets).toEqual(["قماش ناعم ومريح", "قصة واسعة"]));
+  it("reads specs and decodes entities", () => expect(d.specs).toEqual([{ label: "الخامة", value: "قطن & بوليستر" }]));
+  it("returns empty values for a page with none of it", () => {
+    expect(parseAmazonDetails("<html></html>")).toEqual({ rating: null, reviewCount: null, listPriceEgp: null, bullets: [], specs: [] });
+  });
+  it("reads Arabic digits in a rating", () => expect(parseAmazonDetails('<span id="acrPopover" title="٤٫٢ من ٥ نجوم"></span>').rating).toBe(4.2));
+});

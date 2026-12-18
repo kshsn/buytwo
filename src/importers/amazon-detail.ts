@@ -46,3 +46,47 @@ export async function withDetailFetcher<T>(run: (get: (asin: string) => Promise<
     await browser.close();
   }
 }
+
+export type DetailData = {
+  rating: number | null; // 0-5
+  reviewCount: number | null;
+  listPriceEgp: number | null; // the old (struck-through) price, when there is one
+  bullets: string[]; // "about this item" lines
+  specs: { label: string; value: string }[]; // material, colour, ...
+};
+
+const decode = (s: string) =>
+  s.replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const latin = (s: string) => s.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d))).replace(/[٫]/g, ".").replace(/[٬,]/g, "");
+
+// Reads rating, reviews, old price, description lines and specs from an Amazon product page.
+export function parseAmazonDetails(html: string): DetailData {
+  const ratingText = /id="acrPopover"[^>]*title="([^"]+)"/.exec(html)?.[1];
+  const ratingNum = ratingText ? Number(latin(ratingText).match(/\d+(?:\.\d+)?/)?.[0]) : NaN;
+  const rating = Number.isFinite(ratingNum) && ratingNum > 0 && ratingNum <= 5 ? ratingNum : null;
+
+  const reviewText = /id="acrCustomerReviewText"[^>]*>\s*\(?\s*([\d٠-٩.,٬]+)/.exec(html)?.[1];
+  const reviewNum = reviewText ? Number(latin(reviewText)) : NaN;
+  const reviewCount = Number.isFinite(reviewNum) && reviewNum >= 0 ? Math.round(reviewNum) : null;
+
+  const listText = /class="a-price a-text-price"[^>]*>\s*<span class="a-offscreen">([^<]+)</.exec(html)?.[1];
+  const listNum = listText ? Number(latin(decode(listText)).replace(/[^\d.]/g, "")) : NaN;
+  const listPriceEgp = Number.isFinite(listNum) && listNum > 0 ? listNum : null;
+
+  const start = html.indexOf('id="productFactsDesktopExpander"');
+  const block = start >= 0 ? html.slice(start, start + 20000) : "";
+  const specs: DetailData["specs"] = [];
+  const specRe = /a-col-left"[^>]*>\s*<span[^>]*>\s*<span class="a-color-base">([^<]*)<\/span>[\s\S]*?a-col-right"[^>]*>\s*<span[^>]*>\s*<span class="a-color-base">([^<]*)<\/span>/g;
+  for (const m of block.matchAll(specRe)) {
+    const label = decode(m[1]), value = decode(m[2]);
+    if (label && value && specs.length < 12) specs.push({ label, value });
+  }
+  const bullets: string[] = [];
+  const ul = /<ul class="a-unordered-list a-vertical a-spacing-small">([\s\S]*?)<\/ul>/.exec(block)?.[1] ?? "";
+  for (const m of ul.matchAll(/<span class="a-list-item[^"]*">([\s\S]*?)<\/span>/g)) {
+    const t = decode(m[1].replace(/<[^>]+>/g, " "));
+    if (t.length >= 3 && bullets.length < 10) bullets.push(t);
+  }
+  return { rating, reviewCount, listPriceEgp, bullets, specs };
+}
