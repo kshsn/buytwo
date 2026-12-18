@@ -1,6 +1,6 @@
 # Epic 004 — Cart, WhatsApp and Orders
 
-**Status:** Not started
+**Status:** Done (rate limit is in-memory; checked by tests and build, cart not yet viewed in a browser)
 **Phase:** 7 — Build
 
 ---
@@ -26,7 +26,7 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 - [ ] Network failure: the cart works from local data and prices re-check on send
 - [ ] Same item and size added twice: one line with quantity 2
 
-**Status:** [ ] Pending
+**Status:** Done (rate limit is in-memory; checked by tests and build, cart not yet viewed in a browser)
 
 ---
 
@@ -44,7 +44,7 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 - [ ] Today's rate unavailable: the last stored rate is used
 - [ ] Quantity 2 of one item counts as 2+ items
 
-**Status:** [ ] Pending
+**Status:** Done (rate limit is in-memory; checked by tests and build, cart not yet viewed in a browser)
 
 ---
 
@@ -63,7 +63,7 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 - [ ] Network failure on save: WhatsApp does not open and the cart is kept with a retry message
 - [ ] Send tapped twice within 10 seconds: one order, not two
 
-**Status:** [ ] Pending
+**Status:** Done (rate limit is in-memory; checked by tests and build, cart not yet viewed in a browser)
 
 ---
 
@@ -81,7 +81,7 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 - [ ] Network failure while flagging: no partial state
 - [ ] Flag applied twice: one flag
 
-**Status:** [ ] Pending
+**Status:** Done (rate limit is in-memory; checked by tests and build, cart not yet viewed in a browser)
 
 ---
 
@@ -99,7 +99,7 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 - [ ] Page fails to load: policy text is part of the page, not a separate request
 - [ ] Policy shown twice on one page: only one block appears
 
-**Status:** [ ] Pending
+**Status:** Done (rate limit is in-memory; checked by tests and build, cart not yet viewed in a browser)
 
 ---
 
