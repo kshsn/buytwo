@@ -1,6 +1,6 @@
 # Epic 003 — Storefront for Yemen
 
-**Status:** Not started
+**Status:** Done (two stories partly: see story notes)
 **Phase:** 7 — Build
 
 ---
@@ -26,7 +26,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] Network failure while loading: an Arabic retry message is shown
 - [ ] Double tap on a category: opens once
 
-**Status:** [ ] Pending
+**Status:** [x] Done (checked on real Amazon data)
 
 ---
 
@@ -44,7 +44,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] Image fails to load: placeholder shown, page usable
 - [ ] Add-to-cart tapped twice quickly: quantity increases once per deliberate tap, no duplicate lines
 
-**Status:** [ ] Pending
+**Status:** [~] Built and checked on real data; the add-to-cart button comes with epic 004; the 3G timing (under 5 seconds) is not measured yet
 
 ---
 
@@ -62,7 +62,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] Network failure when filtering: previous list stays and an error shows
 - [ ] Same filter tapped twice: toggles off, no duplicate request error
 
-**Status:** [ ] Pending
+**Status:** [~] Built and checked; the filter matches sizes stored as age ids, but imported products have no sizes yet, so no kids item appears under an age filter until sizes are imported
 
 ---
 
@@ -80,7 +80,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] Storage blocked in the browser: picker still works for the session
 - [ ] Same city chosen twice: no change
 
-**Status:** [ ] Pending
+**Status:** [x] Done (checked on real Amazon data)
 
 ---
 
@@ -98,7 +98,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] QR image fails to load: number remains visible
 - [ ] Copy-number tapped twice: works both times
 
-**Status:** [ ] Pending
+**Status:** [x] Done (checked on real Amazon data)
 
 ---
 
@@ -116,7 +116,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] Banner image fails to load: page layout unaffected
 - [ ] Two overlapping banners: the one with the later start date shows
 
-**Status:** [ ] Pending
+**Status:** [x] Done (checked on real Amazon data)
 
 ---
 
@@ -134,7 +134,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] WhatsApp not installed: the link falls back to the web WhatsApp page
 - [ ] Button tapped twice: opens one chat window
 
-**Status:** [ ] Pending
+**Status:** [x] Done (checked on real Amazon data)
 
 ---
 
@@ -152,7 +152,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 - [ ] Network failure: an Arabic retry message is shown
 - [ ] Search submitted twice quickly: one result list, no duplicate rows
 
-**Status:** [ ] Pending
+**Status:** [x] Done (checked on real Amazon data)
 
 ---
 
