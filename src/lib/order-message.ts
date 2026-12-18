@@ -1,6 +1,6 @@
 import { formatUsd } from "./money";
 
-export type MessageItem = { title: string; code: string; sourceUrl?: string | null; size: string; quantity: number; unitCents: number };
+export type MessageItem = { title: string; code: string; sourceUrl?: string | null; size: string; quantity: number; unitCents: number; lineCents?: number };
 
 export type MessageOrder = {
   number: number;
@@ -19,7 +19,7 @@ export function buildOrderMessage(o: MessageOrder, returnDays = 10): string {
     [
       `${n + 1}) ${i.title}`,
       `   الرمز: ${i.code}${i.sourceUrl ? ` — ${i.sourceUrl}` : ""}`,
-      `   ${i.size ? `المقاس: ${i.size} · ` : ""}الكمية: ${i.quantity} · ${formatUsd(i.unitCents)} للقطعة`,
+      `   ${i.size ? `المقاس: ${i.size} · ` : ""}الكمية: ${i.quantity} · المجموع ${formatUsd(i.lineCents ?? i.unitCents * i.quantity)}`,
     ].join("\n"),
   );
   return [
