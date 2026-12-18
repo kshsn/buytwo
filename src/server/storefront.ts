@@ -38,7 +38,9 @@ export async function listProducts(
     visible: true,
     ...(query.category ? { category: query.category } : {}),
     ...(query.ages?.length ? { sizes: { hasSome: query.ages } } : {}),
-    ...(query.q ? { title: { contains: query.q.replace(/[\\%_]/g, "\\$&"), mode: "insensitive" as const } } : {}),
+    ...(query.q
+      ? { OR: query.q.split("|").map((t) => t.trim()).filter(Boolean).map((t) => ({ title: { contains: t.replace(/[\\%_]/g, "\\$&"), mode: "insensitive" as const } })) }
+      : {}),
   };
   const [total, rows] = await Promise.all([
     db.product.count({ where }),
