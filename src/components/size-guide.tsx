@@ -1,8 +1,16 @@
 import { AGE_RANGES } from "@/lib/age-ranges";
+import { getCategory } from "@/lib/categories";
 
 interface SizeGuideProps {
   category: string;
 }
+
+const MEN = [
+  { size: "S", bust: "90–96 سم", waist: "76–82 سم" },
+  { size: "M", bust: "98–104 سم", waist: "84–90 سم" },
+  { size: "L", bust: "106–112 سم", waist: "92–98 سم" },
+  { size: "XL", bust: "114–120 سم", waist: "100–106 سم" },
+];
 
 const WOMEN = [
   { size: "S", bust: "82–86 سم", waist: "62–66 سم" },
@@ -13,7 +21,9 @@ const WOMEN = [
 
 // Approximate reference only; shops' own charts differ slightly.
 export function SizeGuide({ category }: SizeGuideProps) {
-  const kids = category === "kids";
+  const guide = getCategory(category)?.guide ?? null;
+  if (!guide) return null; // shoes, bags, beauty, home... have no size table
+  const kids = guide === "kids";
   return (
     <section aria-labelledby="guide" className="rounded border border-line bg-white p-4">
       <h2 id="guide" className="mb-2 font-bold">دليل المقاسات (تقريبي)</h2>
@@ -33,7 +43,7 @@ export function SizeGuide({ category }: SizeGuideProps) {
                   <td className="py-1">{a.height}</td>
                 </tr>
               ))
-            : WOMEN.map((w) => (
+            : (guide === "men" ? MEN : WOMEN).map((w) => (
                 <tr key={w.size} className="border-b border-line last:border-0">
                   <td className="py-1">{w.size}</td>
                   <td className="py-1">{w.bust}</td>
