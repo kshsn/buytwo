@@ -4,6 +4,8 @@ import { connection } from "next/server";
 import { AddToCart } from "@/components/add-to-cart";
 import { GridSkeleton } from "@/components/grid-skeleton";
 import { RelatedProducts } from "@/components/related-products";
+import { ProductDetails } from "@/components/product-details";
+import { RatingStars } from "@/components/rating-stars";
 import { ProductGallery } from "@/components/product-gallery";
 import { ReturnPolicy } from "@/components/return-policy";
 import { SizeGuide } from "@/components/size-guide";
@@ -31,8 +33,13 @@ async function ProductContent({ params }: Props) {
       <div className="space-y-4">
         <h1 className="text-2xl font-bold">{p.title}</h1>
         <p className="text-sm text-muted">رمز المنتج: <bdi className="font-mono">{p.code}</bdi></p>
+        {p.rating !== null && <RatingStars rating={p.rating} count={p.reviewCount} />}
         <div>
-          <p className="text-3xl font-extrabold text-brand">{formatUsd(p.singleCents)}</p>
+          <p className="flex flex-wrap items-center gap-2 text-3xl font-extrabold text-brand">
+            {formatUsd(p.singleCents)}
+            {p.oldSingleCents !== null && <del className="text-lg font-normal text-muted">{formatUsd(p.oldSingleCents)}</del>}
+            {p.discountPct !== null && <span className="rounded bg-brand px-2 py-0.5 text-sm font-bold text-white">-{p.discountPct}%</span>}
+          </p>
           <p className="text-sm">أضف قطعة ثانية أو أكثر: كل قطعة إضافية بـ <strong>{formatUsd(p.multiCents)}</strong></p>
           <p className="text-sm text-muted">الشحن 10$ للطلب الواحد · الأسعار بالدولار الأمريكي</p>
         </div>
@@ -47,6 +54,7 @@ async function ProductContent({ params }: Props) {
         </ul>
       </div>
     </div>
+    <ProductDetails bullets={p.bullets} specs={p.specs} />
     <RelatedProducts items={related} />
     </>
   );
