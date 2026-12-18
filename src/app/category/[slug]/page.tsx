@@ -6,11 +6,11 @@ import { EmptyState } from "@/components/empty-state";
 import { GridSkeleton } from "@/components/grid-skeleton";
 import { Pagination } from "@/components/pagination";
 import { ProductGrid } from "@/components/product-grid";
+import { getCategory } from "@/lib/categories";
 import { parseAges } from "@/lib/age-ranges";
 import { getDb } from "@/server/db";
 import { listProducts, rulesFromEnv } from "@/server/storefront";
 
-const TITLES: Record<string, string> = { women: "قسم النساء", kids: "قسم الأطفال" };
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,9 +20,10 @@ interface Props {
 async function CategoryContent({ params, searchParams }: Props) {
   await connection();
   const { slug } = await params;
-  if (!TITLES[slug]) notFound();
+  const cat = getCategory(slug);
+  if (!cat) notFound();
   const sp = await searchParams;
-  const ages = slug === "kids" ? parseAges(sp.ages) : [];
+  const ages = cat.ages ? parseAges(sp.ages) : [];
   const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
   const base = `/category/${slug}`;
   const data = await listProducts(getDb(), { category: slug, ages, page }, rulesFromEnv());
@@ -37,9 +38,9 @@ async function CategoryContent({ params, searchParams }: Props) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
-      {slug === "kids" ? <AgeFilter base={base} selected={ages} /> : <div />}
+      {cat.ages ? <AgeFilter base={base} selected={ages} /> : <div />}
       <div>
-        <h1 className="text-2xl font-bold">{TITLES[slug]}</h1>
+        <h1 className="text-2xl font-bold">{cat.name}</h1>
         <p className="mb-4 text-sm text-muted">{data.total} منتجًا · الأسعار بالدولار الأمريكي</p>
         {data.items.length === 0 ? (
           <EmptyState>
