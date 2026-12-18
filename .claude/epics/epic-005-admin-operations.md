@@ -135,7 +135,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure uploading a backup: retried and alerted if still failing
 - [ ] Two backups at once: second skipped
 
-**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
+**Status:** [~] Built and tested with fakes; headers checked live; real pg_dump, scp and the restore test have not run yet (need the VPS and a second server)
 
 ---
 
