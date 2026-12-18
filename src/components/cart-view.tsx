@@ -72,13 +72,13 @@ export function CartView() {
   return (
     <form onSubmit={send} className="grid gap-6 lg:grid-cols-[2fr_1fr]">
       <ul className="space-y-3">
-        {cart.map((l) => (
+        {cart.map((l, i) => (
           <li key={`${l.productId}|${l.size}`} className="flex gap-3 rounded border border-line bg-white p-3">
             <ProductImage src={l.image} alt={l.title} className="h-24 w-20 shrink-0" />
             <div className="flex-1 space-y-1">
               <p className="line-clamp-2 font-bold">{l.title}</p>
               <p className="text-sm text-muted">الرمز: <bdi>{l.code}</bdi>{l.size && ` · المقاس: ${l.size}`}</p>
-              <p className="font-bold text-brand">{formatUsd(totals.multi ? l.multiCents : l.singleCents)}</p>
+              <p className="font-bold text-brand">{formatUsd(totals.lineCents[i])}</p>
               <div className="flex items-center gap-2">
                 <button type="button" aria-label="إنقاص الكمية" onClick={() => setQty(l.productId, l.size, l.quantity - 1)} className="w-11 rounded border border-line">−</button>
                 <span aria-live="polite">{l.quantity}</span>
@@ -91,7 +91,7 @@ export function CartView() {
       </ul>
 
       <div className="space-y-3 rounded border border-line bg-white p-4">
-        <p className="text-sm">{totals.multi ? "تم تطبيق سعر القطعتين أو أكثر" : "أضف قطعة ثانية ليقلّ سعر كل قطعة"}</p>
+        <p className="text-sm">{totals.multi ? "تم تخفيض سعر القطع الإضافية" : "أضف قطعة ثانية لتحصل على سعر أقل للقطع الإضافية"}</p>
         <dl className="space-y-1 text-sm">
           <div className="flex justify-between"><dt>المنتجات</dt><dd>{formatUsd(totals.itemsCents)}</dd></div>
           <div className="flex justify-between"><dt>الشحن (مرة واحدة)</dt><dd>{formatUsd(totals.logisticsCents)}</dd></div>
