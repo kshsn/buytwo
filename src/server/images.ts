@@ -19,8 +19,9 @@ function allowed(url: string): boolean {
 }
 
 // Normal copies are 1200 px wide. High-quality copies (product galleries) are 1600 px, sharper,
-// named "hq-<hash>.webp", and refused when the source is narrower than minWidth.
-export type StoreOptions = { hq?: boolean; minWidth?: number };
+// named "hq-<hash>.webp", and refused when its longest side is shorter than minLongSide
+// (tall portrait photos are sharp even when they are narrow).
+export type StoreOptions = { hq?: boolean; minLongSide?: number };
 
 const inflight = new Map<string, Promise<string>>();
 
@@ -55,8 +56,11 @@ export async function storeImage(
       const input = Buffer.from(await res.arrayBuffer());
       if (input.length > MAX_BYTES) throw new Error("image too large");
       const img = sharp(input, { limitInputPixels: 40_000_000 });
-      if (opts.minWidth && ((await img.metadata()).width ?? 0) < opts.minWidth) throw new Error("image too small");
-      const output = await img.resize({ width: opts.hq ? 1600 : 1200, withoutEnlargement: true }).webp({ quality: opts.hq ? 88 : 80 }).toBuffer();
+      if (opts.minLongSide) {
+        const m = await img.metadata();
+        if (Math.max(m.width ?? 0, m.height ?? 0) < opts.minLongSide) throw new Error("image too small");
+      }
+      const output = await img.resize({ width: opts.hq ? 1600 : 1200, height: opts.hq ? 1600 : undefined, fit: "inside", withoutEnlargement: true }).webp({ quality: opts.hq ? 88 : 80 }).toBuffer();
       await mkdir(dir, { recursive: true });
       const tmp = `${target}.${process.pid}.tmp`;
       try {
