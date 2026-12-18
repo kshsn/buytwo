@@ -54,4 +54,17 @@ describe("storeImage", () => {
     expect(r).toBeNull();
     expect(await readdir(dir)).toEqual([]);
   });
+
+  it("high quality: accepts a tall narrow photo whose longest side is long enough", async () => {
+    const tall = await sharp({ create: { width: 600, height: 1200, channels: 3, background: "#080" } }).png().toBuffer();
+    const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
+    const r = await storeImage("https://m.media-amazon.com/tall.png", dir, async () => new Response(new Uint8Array(tall)), { hq: true, minLongSide: 1000 });
+    expect(r).toMatch(/^\/images\/hq-[a-f0-9]{32}\.webp$/);
+  });
+  it("high quality: refuses a photo whose longest side is too short", async () => {
+    const small = await sharp({ create: { width: 500, height: 700, channels: 3, background: "#800" } }).png().toBuffer();
+    const dir = await mkdtemp(path.join(os.tmpdir(), "img-"));
+    const r = await storeImage("https://m.media-amazon.com/small.png", dir, async () => new Response(new Uint8Array(small)), { hq: true, minLongSide: 1000 });
+    expect(r).toBeNull();
+  });
 });

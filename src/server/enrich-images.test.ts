@@ -14,13 +14,20 @@ beforeAll(async () => {
   await mk("SMALL");
   await mk("DOWN");
   await mk("DONE", ["/images/hq-" + "a".repeat(32) + ".webp"]);
+  const wrong = await mk("REVIVE");
+  const bad = await mk("BLOCKED");
+  await ctx.db.product.update({ where: { id: wrong.id }, data: { visible: false } });
+  await ctx.db.product.update({ where: { id: bad.id }, data: { visible: false, title: "منتج ممنوع" } });
 });
 afterAll(async () => {
   await ctx.close();
 });
 
+const asked: string[] = [];
 const deps = {
+  blocked: ["ممنوع"],
   getDetail: async (asin: string) => {
+    asked.push(asin);
     if (asin === "DOWN") return { loaded: false, html: "" };
     if (asin === "SMALL") return { loaded: true, html: gallery("tiny") };
     return { loaded: true, html: gallery("one", "two", "three") };
@@ -31,7 +38,7 @@ const deps = {
 describe("enrichImages", () => {
   it("replaces the thumbnail with every angle, hides low quality, leaves unreachable pages alone", async () => {
     const r = await enrichImages(ctx.db, deps);
-    expect(r).toMatchObject({ enriched: 1, hidden: 1, failed: 1, skipped: 1, aborted: false });
+    expect(r).toMatchObject({ enriched: 1, revived: 1, hidden: 1, failed: 1, skipped: 2, aborted: false });
   });
   it("stores all angles for the good product", async () => {
     const p = await ctx.db.product.findFirstOrThrow({ where: { sourceId: "GOOD" } });
@@ -45,9 +52,15 @@ describe("enrichImages", () => {
     const p = await ctx.db.product.findFirstOrThrow({ where: { sourceId: "DOWN" } });
     expect([p.visible, p.images[0]]).toEqual([true, "/images/thumb.webp"]);
   });
-  it("does not fetch products that already have high-quality images", async () => {
-    const asked: string[] = [];
-    await enrichImages(ctx.db, { ...deps, getDetail: async (a) => (asked.push(a), deps.getDetail(a)) });
+  it("shows a product again that was hidden only for lack of a sharp image", async () => {
+    const p = await ctx.db.product.findFirstOrThrow({ where: { sourceId: "REVIVE" } });
+    expect([p.visible, p.images.length]).toEqual([true, 3]);
+  });
+  it("never revives or even fetches a product hidden for another reason", async () => {
+    const p = await ctx.db.product.findFirstOrThrow({ where: { sourceId: "BLOCKED" } });
+    expect([p.visible, asked.includes("BLOCKED")]).toEqual([false, false]);
+  });
+  it("does not fetch products that already have high-quality images", () => {
     expect(asked).not.toContain("DONE");
   });
 });
