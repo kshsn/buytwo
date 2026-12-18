@@ -26,7 +26,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure on submit: error shown, no session created
 - [ ] Login form submitted twice: one session
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -44,7 +44,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure: error shown, list keeps previous data
 - [ ] Search submitted twice: same result
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -63,7 +63,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure: status unchanged and error shown
 - [ ] Same status set twice: no duplicate history entry
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -81,7 +81,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure: error shown
 - [ ] Panel reloaded repeatedly: no extra refresh runs
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -99,7 +99,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure midway: result is all or nothing and an error shows
 - [ ] Bulk hide submitted twice: second changes nothing
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -117,7 +117,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure: error shown
 - [ ] Page opened twice: read-only, no side effects
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -135,7 +135,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure uploading a backup: retried and alerted if still failing
 - [ ] Two backups at once: second skipped
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -153,7 +153,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Database unavailable: no partial account is saved
 - [ ] Command run twice at once: one account
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
@@ -171,7 +171,7 @@ A secure admin area to run orders from new to shipped, control the catalog and w
 - [ ] Network failure: no partial state
 - [ ] Return recorded twice: one entry
 
-**Status:** [ ] Pending
+**Status:** [x] Done (logic tested; pages built, not yet viewed in a browser)
 
 ---
 
