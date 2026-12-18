@@ -3,7 +3,7 @@ import { loadConfig } from "@/lib/config";
 import { defaultRules, unitPriceCents, type PricingRules } from "@/lib/pricing";
 import { getLatestRate } from "./rates";
 
-export type Card = { id: string; title: string; image: string | null; priceCents: number };
+export type Card = { id: string; title: string; image: string | null; hoverImage: string | null; priceCents: number };
 export type Listing = { items: Card[]; total: number; page: number; pages: number; noRate: boolean };
 
 export const PAGE_SIZE = 24;
@@ -53,7 +53,7 @@ export async function listProducts(
   for (const p of rows) {
     const priceCents = unitPriceCents(Number(p.priceEgp), rate.egpPerUsd, rules.singleMargin);
     if (priceCents === null) continue;
-    items.push({ id: p.id, title: p.title, image: p.images[0] ?? null, priceCents });
+    items.push({ id: p.id, title: p.title, image: p.images[0] ?? null, hoverImage: p.images[1] ?? null, priceCents });
   }
   return { items, total, page, pages: Math.ceil(total / PAGE_SIZE), noRate: false };
 }
@@ -91,4 +91,20 @@ export async function categoryCovers(db: PrismaClient, slugs: string[]): Promise
       return { slug, image: first?.images[0] ?? null, count };
     }),
   );
+}
+
+// Other visible products from the same category, for "you may also like" under a product.
+// Starts after this product in a stable order and wraps around, so each product shows different neighbours.
+export async function relatedProducts(db: PrismaClient, id: string, category: string, rules: PricingRules = defaultRules, take = 8): Promise<Card[]> {
+  const rate = await getLatestRate(db);
+  if (!rate) return [];
+  const base = { visible: true, category, id: { not: id } };
+  const after = await db.product.findMany({ where: { ...base, id: { gt: id } }, orderBy: { id: "asc" }, take });
+  const rows = after.length >= take ? after : [...after, ...(await db.product.findMany({ where: { ...base, id: { lt: id } }, orderBy: { id: "asc" }, take: take - after.length }))];
+  const items: Card[] = [];
+  for (const p of rows) {
+    const priceCents = unitPriceCents(Number(p.priceEgp), rate.egpPerUsd, rules.singleMargin);
+    if (priceCents !== null) items.push({ id: p.id, title: p.title, image: p.images[0] ?? null, hoverImage: p.images[1] ?? null, priceCents });
+  }
+  return items;
 }
