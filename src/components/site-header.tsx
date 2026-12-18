@@ -1,3 +1,4 @@
+import { CartLink } from "./cart-link";
 import Link from "next/link";
 import { CityPicker } from "./city-picker";
 
@@ -10,6 +11,7 @@ export function SiteHeader() {
           <nav className="flex items-center gap-4 text-sm font-semibold">
             <Link href="/category/women" className="inline-flex items-center px-1">نساء</Link>
             <Link href="/category/kids" className="inline-flex items-center px-1">أطفال</Link>
+            <CartLink />
           </nav>
           <form action="/search" className="flex min-w-[200px] flex-1 items-center" role="search">
             <input
