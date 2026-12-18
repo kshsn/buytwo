@@ -6,7 +6,7 @@ const schema = z.object({
   IMAGE_DIR: z.string().min(1),
   WALLET_NUMBER: z.string().optional(),
   WHATSAPP_NUMBER: z.string().optional(),
-  MARGIN_SINGLE: z.coerce.number().positive().default(1.8),
+  MARGIN_SINGLE: z.coerce.number().positive().default(1.5),
   MARGIN_MULTI: z.coerce.number().positive().default(1.2),
   MULTI_THRESHOLD: z.coerce.number().int().positive().default(2),
   LOGISTICS_USD: z.coerce.number().nonnegative().default(10),
