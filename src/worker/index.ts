@@ -9,6 +9,8 @@ import { getDb } from "@/server/db";
 import { storeImage } from "@/server/images";
 import { makeHttpRateProvider } from "@/server/rates";
 import { runMorningRefresh } from "@/server/refresh";
+import { checkUptime, type UptimeState } from "@/server/uptime";
+import { backupNow } from "./backup-job";
 
 const QUEUE = "morning-refresh";
 
@@ -37,6 +39,20 @@ async function main() {
       console.info("morning refresh finished", JSON.stringify(result));
     });
   });
+  // daily database backup, copied off the VPS
+  await boss.createQueue("backup");
+  await boss.schedule("backup", "0 3 * * *", null, { tz: "Africa/Cairo" });
+  await boss.work("backup", async () => {
+    console.info("backup finished", JSON.stringify(await backupNow(cfg, alert)));
+  });
+
+  // uptime check every 5 minutes (a second machine should also watch this one)
+  if (cfg.SITE_URL) {
+    let state: UptimeState = { down: false };
+    setInterval(() => {
+      checkUptime(cfg.SITE_URL!, state, alert).then((s) => (state = s), (e) => console.error("uptime check failed", e));
+    }, 5 * 60_000).unref();
+  }
   console.info(`worker ready, refresh at "${cfg.REFRESH_CRON}" Cairo time`);
 }
 
