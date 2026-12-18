@@ -48,10 +48,10 @@ export default function Home() {
         <Banner />
       </Suspense>
 
-      <section className="shiny rounded-2xl bg-gradient-to-br from-ink via-brand-dark to-brand p-8 text-center text-white shadow-xl sm:p-12">
+      <section className="shiny rounded-3xl bg-[radial-gradient(circle_at_20%_20%,#6d4bd8_0,transparent_45%),radial-gradient(circle_at_85%_80%,#2b6fe0_0,transparent_45%),linear-gradient(135deg,#0d0b2e,#1c1757_60%,#2a1f7a)] p-8 text-center text-white shadow-xl sm:p-12">
         <h1 className="text-3xl font-extrabold drop-shadow sm:text-4xl">تسوّق من مصر ونوصّلها لك إلى اليمن</h1>
         <p className="mt-2 text-white/80">أزياء وأحذية وحقائب وجمال ومنزل. اطلب عبر واتساب، وتصلك خلال أسبوع من تأكيد الدفع.</p>
-        <p className="float mt-4 inline-block rounded-full bg-white px-5 py-1.5 text-sm font-extrabold text-brand shadow-lg">اطلب أكثر من قطعة ويقلّ سعر القطع الإضافية تلقائيًا</p>
+        <p className="float mt-4 inline-block rounded-full bg-brand px-5 py-1.5 text-sm font-extrabold text-white shadow-lg shadow-brand/40">اطلب أكثر من قطعة ويقلّ سعر القطع الإضافية تلقائيًا</p>
       </section>
 
       <Suspense fallback={<GridSkeleton />}>
