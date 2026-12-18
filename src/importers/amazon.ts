@@ -1,16 +1,13 @@
+import { CATEGORIES } from "@/lib/categories";
 import { parseAmazonSearch } from "./amazon-parser";
 import { makeListingImporter, type Category, type PageFetcher } from "./listing";
 
 const search = (q: string) => `https://www.amazon.eg/-/ar/s?k=${encodeURIComponent(q)}`;
 
-// Launch scope: about 500 items from Arabic women's and kids' searches.
-export const amazonCategories: Category[] = [
-  { url: search("فستان نسائي"), category: "women", maxItems: 100 },
-  { url: search("عباية نسائية"), category: "women", maxItems: 100 },
-  { url: search("حجاب وشالات نسائية"), category: "women", maxItems: 100 },
-  { url: search("ملابس بناتي أطفال"), category: "kids", maxItems: 100 },
-  { url: search("ملابس ولادي أطفال"), category: "kids", maxItems: 100 },
-];
+// Every shop category, from src/lib/categories.ts.
+export const amazonCategories: Category[] = CATEGORIES.flatMap((c) =>
+  c.searches.map((s) => ({ url: search(s.q), category: c.slug, maxItems: s.max })),
+);
 
 export function makeAmazonImporter(getHtml: PageFetcher, categories: Category[] = amazonCategories) {
   return makeListingImporter({
