@@ -36,10 +36,10 @@ describe("storefront data", () => {
     expect(r.items).toEqual([]);
     await ctx.db.fxRate.create({ data: { date: "2026-12-18", egpPerUsd: 50 } });
   });
-  it("lists visible products with USD price (x1.8) and hides hidden ones", async () => {
+  it("lists visible products with USD price (x1.5) and hides hidden ones", async () => {
     const r = await listProducts(ctx.db, { category: "women" });
     expect(r.items.map((i) => i.id)).toEqual([firstId]);
-    expect(r.items[0].priceCents).toBe(3600);
+    expect(r.items[0].priceCents).toBe(3000);
   });
   it("filters kids by age range, several ranges match any", async () => {
     expect((await listProducts(ctx.db, { category: "kids", ages: ["2-4y"] })).items).toHaveLength(1);
@@ -53,7 +53,7 @@ describe("storefront data", () => {
   });
   it("product page: priced single and multi, null when hidden or unknown", async () => {
     const p = await getProductPage(ctx.db, firstId);
-    expect(p).toMatchObject({ singleCents: 3600, multiCents: 2400, code: "1" });
+    expect(p).toMatchObject({ singleCents: 3000, multiCents: 2400, code: "1" });
     expect(await getProductPage(ctx.db, hiddenId)).toBeNull();
     expect(await getProductPage(ctx.db, "nope")).toBeNull();
   });
