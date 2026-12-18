@@ -76,3 +76,19 @@ export async function getProductPage(db: PrismaClient, id: string, rules: Pricin
     multiCents: multi,
   };
 }
+
+export type Cover = { slug: string; image: string | null; count: number };
+
+// One photo per category for the round category icons: the newest visible product's first image.
+export async function categoryCovers(db: PrismaClient, slugs: string[]): Promise<Cover[]> {
+  return Promise.all(
+    slugs.map(async (slug) => {
+      const where = { visible: true, category: slug };
+      const [count, first] = await Promise.all([
+        db.product.count({ where }),
+        db.product.findFirst({ where: { ...where, NOT: { images: { isEmpty: true } } }, orderBy: [{ updatedAt: "desc" }, { id: "asc" }] }),
+      ]);
+      return { slug, image: first?.images[0] ?? null, count };
+    }),
+  );
+}
