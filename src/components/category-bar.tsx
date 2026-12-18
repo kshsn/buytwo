@@ -12,7 +12,7 @@ export function CategoryBar() {
         <ul className="flex h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1 overflow-hidden">
           {CATEGORIES.slice(0, 7).map((c) => (
             <li key={c.slug} className="hidden md:block">
-              <Link href={`/category/${c.slug}`} className="inline-flex items-center whitespace-nowrap px-3">{c.name}</Link>
+              <Link href={`/category/${c.slug}`} className="inline-flex items-center whitespace-nowrap rounded-full px-3 transition-colors hover:bg-white/15">{c.name}</Link>
             </li>
           ))}
         </ul>

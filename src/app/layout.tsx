@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
+        <main className="page-in mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
         <HowItWorks />
         <SiteFooter />
         <Suspense fallback={null}>

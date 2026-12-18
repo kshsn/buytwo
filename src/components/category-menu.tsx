@@ -54,10 +54,10 @@ export function CategoryMenu() {
       </button>
       {open && (
         <>
-          <button type="button" aria-label="إغلاق القائمة" onClick={close} className="absolute inset-x-0 top-full z-40 h-screen cursor-default bg-black/40" tabIndex={-1} />
-          <div id="mega-menu" className="absolute inset-x-0 top-full z-50 max-h-[75vh] overflow-y-auto border-t border-line bg-white text-ink shadow-xl">
+          <button type="button" aria-label="إغلاق القائمة" onClick={close} className="drop-in absolute inset-x-0 top-full z-40 h-screen cursor-default bg-black/50 backdrop-blur-sm" tabIndex={-1} />
+          <div id="mega-menu" className="drop-in absolute inset-x-0 top-full z-50 max-h-[75vh] overflow-y-auto border-t-4 border-brand bg-white text-ink shadow-2xl">
             <div className="mx-auto flex max-w-6xl">
-              <ul className="w-36 shrink-0 border-e border-line bg-page py-2 sm:w-60" aria-label="الأقسام">
+              <ul className="w-40 shrink-0 border-e border-line bg-page py-2 sm:w-72" aria-label="الأقسام">
                 {data.map((c, i) => (
                   <li key={c.slug}>
                     <Link
@@ -67,14 +67,14 @@ export function CategoryMenu() {
                       onClick={(e) => {
                         if (i !== active) { e.preventDefault(); setActive(i); } else close();
                       }}
-                      className={`plain flex min-h-11 items-center justify-between px-4 text-sm font-semibold ${i === active ? "bg-white text-brand" : ""}`}
+                      className={`plain flex min-h-12 items-center justify-between px-5 text-sm font-bold transition-all duration-200 sm:text-base ${i === active ? "border-s-4 border-brand bg-white text-brand ps-4" : "border-s-4 border-transparent hover:bg-white hover:text-brand"}`}
                     >
                       {c.name} <span aria-hidden="true">‹</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <div className="min-w-0 flex-1 p-4 sm:p-6">
+              <div className="min-w-0 flex-1 bg-gradient-to-br from-white to-brand-tint/50 p-5 sm:p-8">
                 {state.status === "loading" && <p className="text-sm text-muted">جارٍ التحميل...</p>}
                 {state.status === "error" && (
                   <p className="text-sm">تعذّر تحميل الأقسام.{" "}

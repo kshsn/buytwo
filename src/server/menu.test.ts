@@ -40,4 +40,9 @@ describe("getMenu", () => {
     expect(await getMenu(ctx.db, t + 60_000)).toBe(first);
     expect((await getMenu(ctx.db, t + 31 * 60_000)).map((c) => c.slug)).toContain("bags");
   });
+  it("matches a shortcut by any of its alternative spellings", async () => {
+    await upsertProduct(ctx.db, { source: "s", sourceId: "SOCK", title: "شراب قطن نسائي", category: "women", priceEgp: 100, images: ["/images/sock.webp"] });
+    const women = (await getMenu(ctx.db)).find((c) => c.slug === "women")!;
+    expect(women.subs.find((x) => x.name === "جوارب")?.image).toBe("/images/sock.webp");
+  });
 });

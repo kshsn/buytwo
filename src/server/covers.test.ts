@@ -57,3 +57,13 @@ describe("relatedProducts", () => {
     expect(r.map((c) => c.id)).not.toContain(hidden.id);
   });
 });
+
+describe("listProducts with alternative words", () => {
+  it("matches a title containing any of the words separated by |", async () => {
+    await upsertProduct(ctx.db, { source: "s", sourceId: "W1", title: "جوارب قطن", category: "women", priceEgp: 100 });
+    await upsertProduct(ctx.db, { source: "s", sourceId: "W2", title: "شراب طويل", category: "women", priceEgp: 100 });
+    await upsertProduct(ctx.db, { source: "s", sourceId: "W3", title: "فستان", category: "women", priceEgp: 100 });
+    const r = await listProducts(ctx.db, { category: "women", q: "جورب|جوارب|شراب" });
+    expect(r.items).toHaveLength(2);
+  });
+});

@@ -9,12 +9,12 @@ interface ProductGridProps {
 
 export function ProductGrid({ items }: ProductGridProps) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    <ul className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {items.map((p) => (
-        <li key={p.id} className="overflow-hidden rounded border border-line bg-white">
+        <li key={p.id} className="card-lift overflow-hidden rounded-xl border border-line bg-white">
           <Link href={`/product/${p.id}`} className="plain block">
-            <div className="group relative">
-              <ProductImage src={p.image} alt={p.title} className="aspect-[3/4] w-full" />
+            <div className="group relative overflow-hidden">
+              <ProductImage src={p.image} alt={p.title} className="aspect-[3/4] w-full transition-transform duration-500 group-hover:scale-105" />
               {p.hoverImage && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.hoverImage} alt="" loading="lazy" aria-hidden="true" className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-200 md:block md:group-hover:opacity-100" />
@@ -22,7 +22,7 @@ export function ProductGrid({ items }: ProductGridProps) {
             </div>
             <div className="space-y-1 p-3">
               <h3 className="line-clamp-2 text-sm">{p.title}</h3>
-              <p className="font-bold text-brand">{formatUsd(p.priceCents)}</p>
+              <p className="inline-block rounded-full bg-brand-tint px-3 py-0.5 text-lg font-extrabold text-brand">{formatUsd(p.priceCents)}</p>
             </div>
           </Link>
         </li>

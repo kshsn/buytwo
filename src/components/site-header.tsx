@@ -6,9 +6,9 @@ import { CityPicker } from "./city-picker";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-ink text-white">
+      <div className="bg-gradient-to-l from-black via-ink to-black text-white shadow-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2">
-          <Link href="/" className="inline-flex items-center text-3xl font-extrabold tracking-[0.2em]">BUYTWO</Link>
+          <Link href="/" className="inline-flex items-center bg-gradient-to-l from-white to-red-300 bg-clip-text text-3xl font-extrabold tracking-[0.2em] text-transparent transition-transform hover:scale-105">BUYTWO</Link>
           <form action="/search" className="order-last flex min-w-full flex-1 items-center sm:order-none sm:min-w-[240px]" role="search">
             <input
               name="q"
@@ -16,10 +16,10 @@ export function SiteHeader() {
               placeholder="ابحث في المتجر"
               aria-label="ابحث في المتجر"
               required
-              className="w-full rounded-s-full bg-white px-4 text-ink"
+              className="w-full rounded-s-full bg-white px-4 text-ink outline-none transition-shadow focus:ring-4 focus:ring-brand/60"
               maxLength={80}
             />
-            <button type="submit" className="rounded-e-full bg-brand px-5 font-bold">بحث</button>
+            <button type="submit" className="rounded-e-full bg-brand px-5 font-bold transition-colors hover:bg-brand-dark">بحث</button>
           </form>
           <div className="ms-auto flex items-center text-sm font-semibold">
             <CartLink />
