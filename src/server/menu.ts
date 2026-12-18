@@ -26,7 +26,8 @@ export async function getMenu(db: PrismaClient, now = Date.now()): Promise<MenuC
     if (mine.length === 0) continue;
     const subs: MenuSub[] = [];
     for (const s of c.subs) {
-      const hits = mine.filter((r) => r.title.includes(s.q));
+      const words = s.q.split("|");
+      const hits = mine.filter((r) => words.some((w) => r.title.includes(w)));
       if (hits.length === 0) continue;
       subs.push({ name: s.name, q: s.q, image: hits.find((r) => r.images[0])?.images[0] ?? null });
     }
