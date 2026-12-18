@@ -1,0 +1,121 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { cartTotals } from "@/lib/cart";
+import { CITIES } from "@/lib/cities";
+import { formatUsd } from "@/lib/money";
+import { useCart } from "@/lib/use-cart";
+import { ProductImage } from "./product-image";
+
+type Phase = "idle" | "sending" | "error" | "unavailable" | "sent";
+
+export function CartView() {
+  const { cart, setQty, remove, clear } = useCart();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [city, setCity] = useState("");
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [link, setLink] = useState<string | null>(null);
+  const keyRef = useRef<string | null>(null); // one key per cart, so a double tap saves one order
+  const totals = cartTotals(cart);
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault();
+    if (phase === "sending") return;
+    keyRef.current ??= crypto.randomUUID();
+    setPhase("sending");
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          idempotencyKey: keyRef.current, customerName: name, phone, city,
+          items: cart.map((l) => ({ productId: l.productId, size: l.size, quantity: l.quantity })),
+        }),
+      });
+      if (res.status === 409) return setPhase("unavailable");
+      if (!res.ok) return setPhase("error");
+      const data: { whatsapp: string | null } = await res.json();
+      setLink(data.whatsapp);
+      clear();
+      setPhase("sent");
+      if (data.whatsapp) window.location.href = data.whatsapp;
+    } catch {
+      setPhase("error");
+    }
+  }
+
+  if (phase === "sent") {
+    return (
+      <div className="space-y-3 rounded border border-line bg-white p-6 text-center" role="status">
+        <h2 className="text-xl font-bold">تم حفظ طلبك</h2>
+        {link ? (
+          <a href={link} className="inline-block rounded bg-wa px-6 py-3 font-bold text-white">افتح واتساب لإرسال الطلب</a>
+        ) : (
+          <p>تعذّر فتح واتساب، تواصل معنا وسنكمل طلبك.</p>
+        )}
+        <p><Link href="/payment" className="inline font-bold text-brand underline">طريقة الدفع</Link></p>
+      </div>
+    );
+  }
+
+  if (cart.length === 0) {
+    return (
+      <div className="rounded border border-line bg-white p-8 text-center">
+        <p className="mb-3">سلتك فارغة.</p>
+        <Link href="/category/women" className="inline font-bold text-brand underline">تصفّح المنتجات</Link>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={send} className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+      <ul className="space-y-3">
+        {cart.map((l) => (
+          <li key={`${l.productId}|${l.size}`} className="flex gap-3 rounded border border-line bg-white p-3">
+            <ProductImage src={l.image} alt={l.title} className="h-24 w-20 shrink-0" />
+            <div className="flex-1 space-y-1">
+              <p className="line-clamp-2 font-bold">{l.title}</p>
+              <p className="text-sm text-muted">الرمز: <bdi>{l.code}</bdi>{l.size && ` · المقاس: ${l.size}`}</p>
+              <p className="font-bold text-brand">{formatUsd(totals.multi ? l.multiCents : l.singleCents)}</p>
+              <div className="flex items-center gap-2">
+                <button type="button" aria-label="إنقاص الكمية" onClick={() => setQty(l.productId, l.size, l.quantity - 1)} className="w-11 rounded border border-line">−</button>
+                <span aria-live="polite">{l.quantity}</span>
+                <button type="button" aria-label="زيادة الكمية" onClick={() => setQty(l.productId, l.size, l.quantity + 1)} className="w-11 rounded border border-line">+</button>
+                <button type="button" onClick={() => remove(l.productId, l.size)} className="ms-auto text-sm text-brand-dark underline">حذف</button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className="space-y-3 rounded border border-line bg-white p-4">
+        <p className="text-sm">{totals.multi ? "تم تطبيق سعر القطعتين أو أكثر" : "أضف قطعة ثانية ليقلّ سعر كل قطعة"}</p>
+        <dl className="space-y-1 text-sm">
+          <div className="flex justify-between"><dt>المنتجات</dt><dd>{formatUsd(totals.itemsCents)}</dd></div>
+          <div className="flex justify-between"><dt>الشحن (مرة واحدة)</dt><dd>{formatUsd(totals.logisticsCents)}</dd></div>
+          <div className="flex justify-between border-t border-line pt-1 text-lg font-bold"><dt>الإجمالي</dt><dd>{formatUsd(totals.totalCents)}</dd></div>
+        </dl>
+        <label className="block text-sm">الاسم
+          <input required minLength={2} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
+        </label>
+        <label className="block text-sm">رقم الهاتف
+          <input required type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
+        </label>
+        <label className="block text-sm">المدينة
+          <select required value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded border border-line p-2">
+            <option value="">اختر مدينتك</option>
+            {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </label>
+        {phase === "error" && <p role="alert" className="text-sm text-brand-dark">تعذّر حفظ الطلب، تحقق من الاتصال وحاول مرة أخرى. لم يُسحب أي مبلغ.</p>}
+        {phase === "unavailable" && <p role="alert" className="text-sm text-brand-dark">بعض المنتجات لم تعد متوفرة. احذفها من السلة أو حدّث الصفحة.</p>}
+        <button type="submit" disabled={phase === "sending"} className="w-full rounded bg-wa px-6 py-3 font-bold text-white disabled:opacity-60">
+          {phase === "sending" ? "جارٍ الحفظ…" : "أرسل الطلب عبر واتساب"}
+        </button>
+        <p className="text-xs text-muted">السعر النهائي يُحسب عند الإرسال بسعر الصرف اليوم ويُثبَّت في طلبك.</p>
+      </div>
+    </form>
+  );
+}
