@@ -39,13 +39,13 @@ test.describe("flow 1: one item", () => {
     await page.goto("/category/women");
     await page.getByRole("link", { name: /فستان أحمر للسهرة/ }).click();
     await expect(page.getByText("E2EAAA0001")).toBeVisible();
-    await expect(page.getByText("$36.00").first()).toBeVisible();
+    await expect(page.getByText("$30.00").first()).toBeVisible();
     await page.getByRole("button", { name: "أضف إلى السلة" }).click();
     await page.goto("/cart");
-    await expect(page.getByText("$46.00")).toBeVisible(); // $36 + $10 shipping
+    await expect(page.getByText("$40.00")).toBeVisible(); // $30 + $10 shipping
     await fillCustomer(page);
     const order = await send(page);
-    expect(order.totalCents).toBe(4600);
+    expect(order.totalCents).toBe(4000);
     expect(order.whatsapp).toContain("https://wa.me/967700000000");
     await expect(page).toHaveURL(/^https:\/\/wa\.me\/967700000000/); // the customer lands on WhatsApp
   });
