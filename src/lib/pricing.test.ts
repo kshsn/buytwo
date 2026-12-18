@@ -4,10 +4,10 @@ import { priceCart, unitPriceCents } from "./pricing";
 const RATE = 50; // 1000 EGP = $20
 
 describe("pricing", () => {
-  it("one item: $36 + $10 = $46", () => {
+  it("one item: $30 + $10 = $40", () => {
     const c = priceCart([{ priceEgp: 1000, quantity: 1 }], RATE)!;
-    expect(c.lines[0].unitCents).toBe(3600);
-    expect(c.totalCents).toBe(4600);
+    expect(c.lines[0].unitCents).toBe(3000);
+    expect(c.totalCents).toBe(4000);
     expect(c.multiDiscountApplied).toBe(false);
   });
   it("two different items: $24 each + $10 once = $58", () => {
@@ -19,8 +19,8 @@ describe("pricing", () => {
     const c = priceCart([{ priceEgp: 1000, quantity: 2 }], RATE)!;
     expect(c.totalCents).toBe(5800);
   });
-  it("going back to one item returns to x1.8", () => {
-    expect(priceCart([{ priceEgp: 1000, quantity: 1 }], RATE)!.totalCents).toBe(4600);
+  it("going back to one item returns to x1.5", () => {
+    expect(priceCart([{ priceEgp: 1000, quantity: 1 }], RATE)!.totalCents).toBe(4000);
   });
   it("is deterministic", () => {
     const l = [{ priceEgp: 733.5, quantity: 1 }];
