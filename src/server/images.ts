@@ -3,7 +3,20 @@ import { mkdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-type Fetcher = (url: string) => Promise<Response>;
+type Fetcher = (url: string, init?: { signal?: AbortSignal }) => Promise<Response>;
+
+const ALLOWED_HOSTS = [/(^|\.)media-amazon\.com$/, /(^|\.)nooncdn\.com$/];
+const MAX_BYTES = 8 * 1024 * 1024;
+const TIMEOUT_MS = 20_000;
+
+function allowed(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && ALLOWED_HOSTS.some((re) => re.test(u.hostname));
+  } catch {
+    return false;
+  }
+}
 
 const inflight = new Map<string, Promise<string>>();
 
@@ -15,7 +28,7 @@ export async function storeImage(
   dir: string,
   fetcher: Fetcher = fetch,
 ): Promise<string | null> {
-  if (!url) return null;
+  if (!url || !allowed(url)) return null; // https and known shop image hosts only
   const name = createHash("sha256").update(url).digest("hex").slice(0, 32) + ".webp";
   const target = path.join(dir, name);
   const publicPath = `/images/${name}`;
@@ -30,10 +43,13 @@ export async function storeImage(
   let job = inflight.get(target);
   if (!job) {
     job = (async () => {
-      const res = await fetcher(url);
+      const res = await fetcher(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
       if (!res.ok) throw new Error(`image download failed: ${res.status}`);
+      const declared = Number(res.headers.get("content-length") ?? 0);
+      if (declared > MAX_BYTES) throw new Error("image too large");
       const input = Buffer.from(await res.arrayBuffer());
-      const output = await sharp(input).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+      if (input.length > MAX_BYTES) throw new Error("image too large");
+      const output = await sharp(input, { limitInputPixels: 40_000_000 }).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
       await mkdir(dir, { recursive: true });
       const tmp = `${target}.${process.pid}.tmp`;
       try {

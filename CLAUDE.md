@@ -1,9 +1,9 @@
 # buytwo — CLAUDE.md
 
 ## Status
-- **Current Phase:** 7 (Build, epic 001 done; epic 002 next)
+- **Current Phase:** 7 (Build, epic 003 in progress)
 - **Last Completed Phase:** 6 (Tech Stack, analyze clean)
-- **Last Completed Epic:** 001 (Foundation and Catalog)
+- **Last Completed Epic:** 002 (Importers and Pricing; Noon blocked, Amazon live)
 - **Deployment Status:** IN PROGRESS
 
 ## Summary

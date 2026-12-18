@@ -6,6 +6,15 @@ const schema = z.object({
   IMAGE_DIR: z.string().min(1),
   WALLET_NUMBER: z.string().optional(),
   WHATSAPP_NUMBER: z.string().optional(),
+  MARGIN_SINGLE: z.coerce.number().positive().default(1.8),
+  MARGIN_MULTI: z.coerce.number().positive().default(1.2),
+  MULTI_THRESHOLD: z.coerce.number().int().positive().default(2),
+  LOGISTICS_USD: z.coerce.number().nonnegative().default(10),
+  BLOCKED_KEYWORDS: z.string().default(""),
+  ALERT_EMAIL_TO: z.string().optional(),
+  SMTP_URL: z.string().optional(),
+  ENABLED_SOURCES: z.string().default("amazon"), // comma list: amazon, noon
+  REFRESH_CRON: z.string().default("0 6 * * *"),
 });
 
 export type Config = z.infer<typeof schema>;

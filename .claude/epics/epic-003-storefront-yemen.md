@@ -34,7 +34,7 @@ An Arabic-only, RTL, mobile-first storefront that feels familiar to Yemeni custo
 **As a** customer, **I want to** see product details and a size guide **so that** I choose the right size.
 
 #### Acceptance Criteria
-- [ ] Given a product page, when opened, then images, Arabic title, sizes, USD price (no EGP, SAR or YER) and size guide are shown
+- [ ] Given a product page, when opened, then images, Arabic title, item code, sizes, USD price (no EGP, SAR or YER) and size guide are shown
 - [ ] Given a hidden or removed product URL, when opened, then an Arabic "not available" page is shown
 - [ ] Given a page load on a throttled 3G profile, when images load, then the first view shows the main image under 5 seconds
 

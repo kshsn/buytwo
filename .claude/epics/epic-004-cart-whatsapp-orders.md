@@ -53,7 +53,7 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 
 #### Acceptance Criteria
 - [ ] Given a cart, a name, a phone number and a chosen city, when "send" is tapped, then an order with a unique number, the name, phone, city, locked item prices and total is saved before WhatsApp opens
-- [ ] Given the order saved, when WhatsApp opens, then one click-to-chat message contains items, sizes, total, city and order number
+- [ ] Given the order saved, when WhatsApp opens, then one click-to-chat message contains items (each with its item code and source link), sizes, total, city and order number
 - [ ] Given the order is saved, when later prices change, then the order keeps its locked prices
 
 #### Edge Cases
@@ -73,7 +73,7 @@ A customer fills a cart, and one tap saves the order with locked prices and open
 #### Acceptance Criteria
 - [ ] Given an order saved at $46, when the source price rises, then the order total stays $46
 - [ ] Given an order item goes out of stock, when marked by admin, then the order is flagged for refund or replacement
-- [ ] Given the order viewed by admin, when opened, then the locked price and the date it was locked are visible
+- [ ] Given the order viewed by admin, when opened, then the locked price, the date it was locked, and each item's code and source link are visible
 
 #### Edge Cases
 - [ ] Order with missing locked price: cannot exist; save is rejected
