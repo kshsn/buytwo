@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { setVisibility, upsertProduct } from "./catalog";
 import { createTestDb } from "./test-db";
-import { categoryCovers, listProducts } from "./storefront";
+import { categoryCovers, listProducts, relatedProducts } from "./storefront";
 
 let ctx: Awaited<ReturnType<typeof createTestDb>>;
 
@@ -38,5 +38,22 @@ describe("listProducts for a new category", () => {
   it("lists only that category", async () => {
     const r = await listProducts(ctx.db, { category: "shoes" });
     expect(r.items).toHaveLength(2);
+  });
+});
+
+describe("relatedProducts", () => {
+  it("returns other products of the same category, never the product itself", async () => {
+    const [first] = (await listProducts(ctx.db, { category: "shoes" })).items;
+    const r = await relatedProducts(ctx.db, first.id, "shoes");
+    expect(r.map((c) => c.id)).not.toContain(first.id);
+    expect(r).toHaveLength(1);
+  });
+  it("returns nothing when the category has no other product", async () => {
+    expect(await relatedProducts(ctx.db, "none", "pets")).toEqual([]);
+  });
+  it("never shows hidden products", async () => {
+    const hidden = await ctx.db.product.findFirstOrThrow({ where: { sourceId: "H1" } });
+    const r = await relatedProducts(ctx.db, "none", "bags");
+    expect(r.map((c) => c.id)).not.toContain(hidden.id);
   });
 });
