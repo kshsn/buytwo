@@ -26,12 +26,16 @@ describe("cart", () => {
 
 describe("cartTotals", () => {
   it("one item: $36 + $10 = $46", () => expect(cartTotals([line()]).totalCents).toBe(4600));
-  it("two different items: $24 each + $10 once = $58", () => {
+  it("two equal items: $36 + $24 + $10 once = $70", () => {
     const t = cartTotals([line(), line({ productId: "p2" })]);
-    expect(t.totalCents).toBe(5800);
+    expect(t.totalCents).toBe(7000);
     expect(t.multi).toBe(true);
   });
-  it("quantity 2 of one item counts as 2+", () => expect(cartTotals([line({ quantity: 2 })]).totalCents).toBe(5800));
+  it("quantity 2 of one item: first piece at the single price, second at the multi price", () => expect(cartTotals([line({ quantity: 2 })]).totalCents).toBe(7000));
+  it("only the most expensive line keeps the single price", () => {
+    const t = cartTotals([line({ singleCents: 300, multiCents: 200 }), line({ productId: "p2", singleCents: 3000, multiCents: 2000 })]);
+    expect(t.lineCents).toEqual([200, 3000]);
+  });
   it("returns to the single price when back to one item", () => {
     const two = [line(), line({ productId: "p2" })];
     expect(cartTotals(removeLine(two, "p2", "M")).totalCents).toBe(4600);
