@@ -1,9 +1,9 @@
 # buytwo — CLAUDE.md
 
 ## Status
-- **Current Phase:** 7 (Build, epic 003 done; epic 004 in progress)
+- **Current Phase:** 7 (Build, epic 004 done; epic 005 in progress)
 - **Last Completed Phase:** 6 (Tech Stack, analyze clean)
-- **Last Completed Epic:** 003 (Storefront for Yemen; age filter needs imported sizes)
+- **Last Completed Epic:** 004 (Cart, orders, WhatsApp message)
 - **Deployment Status:** IN PROGRESS
 
 ## Summary
