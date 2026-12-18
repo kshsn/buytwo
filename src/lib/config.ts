@@ -15,6 +15,10 @@ const schema = z.object({
   SMTP_URL: z.string().optional(),
   ENABLED_SOURCES: z.string().default("amazon"), // comma list: amazon, noon
   DB_POOL_MAX: z.coerce.number().int().positive().optional(),
+  BACKUP_DIR: z.string().default("backups"),
+  BACKUP_REMOTE: z.string().regex(/^[A-Za-z0-9_][\w.-]*@[\w.-]+:[\w\/.-]*$/, "must look like user@host:/path/").optional(),
+  BACKUP_KEEP: z.coerce.number().int().min(7).default(7),
+  SITE_URL: z.string().url().refine((u) => !new URL(u).username, "no credentials in the URL").optional(),
   PAYMENT_QR_URL: z.string().optional(),
   RETURN_DAYS: z.coerce.number().int().positive().default(10),
   BANNERS: z.string().default("[]"), // JSON: [{"text","start","end","image?"}]
