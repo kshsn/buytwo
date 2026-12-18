@@ -25,10 +25,10 @@ afterAll(async () => {
 });
 
 describe("createOrder", () => {
-  it("one item: locks $36 + $10 = $46", async () => {
+  it("one item: locks $30 + $10 = $40", async () => {
     const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("1"), items: [{ productId: a, size: "", quantity: 1 }] });
-    expect(r.ok && r.order.totalCents).toBe(4600);
-    expect(r.ok && r.order.items[0].unitCents).toBe(3600);
+    expect(r.ok && r.order.totalCents).toBe(4000);
+    expect(r.ok && r.order.items[0].unitCents).toBe(3000);
   });
   it("two different items: $24 each + $10 once = $58", async () => {
     const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("2"), items: [{ productId: a, size: "", quantity: 1 }, { productId: b, size: "", quantity: 1 }] });
@@ -44,7 +44,7 @@ describe("createOrder", () => {
     const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("4"), items: [{ productId: a, size: "", quantity: 1 }] });
     await upsertProduct(ctx.db, { source: "s", sourceId: "A", title: "منتج A", category: "women", priceEgp: 5000 });
     const saved = await ctx.db.order.findFirstOrThrow({ where: { idempotencyKey: key("4") } });
-    expect(r.ok && saved.totalCents).toBe(4600);
+    expect(r.ok && saved.totalCents).toBe(4000);
   });
   it("numbers orders uniquely", async () => {
     const o = await ctx.db.order.findMany({ select: { number: true } });

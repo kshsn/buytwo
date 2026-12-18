@@ -1,14 +1,14 @@
 // All money is handled in whole US cents to avoid floating-point drift.
 
 export type PricingRules = {
-  singleMargin: number; // 1.8 = +80%
+  singleMargin: number; // 1.5 = +50%
   multiMargin: number; // 1.2 = +20%
   multiThreshold: number; // total quantity that triggers the multi margin
   logisticsCents: number; // charged once per order
 };
 
 export const defaultRules: PricingRules = {
-  singleMargin: 1.8,
+  singleMargin: 1.5,
   multiMargin: 1.2,
   multiThreshold: 2,
   logisticsCents: 1000,
