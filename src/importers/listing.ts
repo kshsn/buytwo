@@ -3,7 +3,7 @@ import type { Importer, RawProduct } from "@/server/importer";
 // url + optional selector that tells the browser the listing has rendered
 export type PageFetcher = (url: string, readySelector?: string) => Promise<string>;
 
-export type Category = { url: string; category: "women" | "kids"; maxItems: number };
+export type Category = { url: string; category: string; maxItems: number };
 
 export type ListingOptions = {
   source: string;
