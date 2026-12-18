@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { PrismaClient } from "@/generated/prisma/client";
+import { discountPercent } from "@/lib/discount";
 
 export const productInput = z.object({
   source: z.string().min(1),
@@ -26,7 +27,15 @@ export async function upsertProduct(db: PrismaClient, raw: ProductInput) {
     // visibility is never touched by importers: a hidden product stays hidden
     const { visible: _ignored, ...rest } = data;
     void _ignored;
-    const updated = await tx.product.update({ where: key, data: rest });
+    // sharp photos from enrich-images are never replaced by the importer's small thumbnail
+    const keepImages = existing.images[0]?.startsWith("/images/hq-") ?? false;
+    const { images: _thumbs, ...withoutImages } = rest;
+    void _thumbs;
+    const discountPct = existing.listPriceEgp ? discountPercent(Number(existing.listPriceEgp), data.priceEgp) : null;
+    const updated = await tx.product.update({
+      where: key,
+      data: { ...(keepImages ? withoutImages : rest), ...(existing.listPriceEgp ? { discountPct } : {}) },
+    });
     if (Number(existing.priceEgp) !== data.priceEgp) {
       await tx.priceHistory.create({
         data: { productId: existing.id, oldPrice: existing.priceEgp, newPrice: data.priceEgp },
