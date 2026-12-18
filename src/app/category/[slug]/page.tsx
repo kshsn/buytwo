@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { AgeFilter } from "@/components/age-filter";
 import { EmptyState } from "@/components/empty-state";
 import { GridSkeleton } from "@/components/grid-skeleton";
+import { PageHero } from "@/components/page-hero";
 import { Pagination } from "@/components/pagination";
 import { ProductGrid } from "@/components/product-grid";
 import { getCategory } from "@/lib/categories";
@@ -43,8 +44,7 @@ async function CategoryContent({ params, searchParams }: Props) {
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
       {cat.ages ? <AgeFilter base={base} selected={ages} /> : <div />}
       <div>
-        <h1 className="text-2xl font-bold">{cat.name}{shortcut && ` · ${shortcut}`}</h1>
-        <p className="mb-4 text-sm text-muted">{data.total} منتجًا · الأسعار بالدولار الأمريكي</p>
+        <PageHero title={`${cat.name}${shortcut ? ` · ${shortcut}` : ""}`} subtitle={`${data.total} منتجًا · الأسعار بالدولار الأمريكي`} />
         {data.items.length === 0 ? (
           <EmptyState>
             {data.noRate ? (

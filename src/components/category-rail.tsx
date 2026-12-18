@@ -13,9 +13,9 @@ interface CategoryRailProps {
 export function CategoryRail({ href, name, items }: CategoryRailProps) {
   if (items.length === 0) return null;
   return (
-    <section aria-label={name} className="rounded-xl bg-white p-4 shadow-sm">
+    <section aria-label={name} className="rounded-2xl bg-white p-4 shadow-md shadow-indigo-900/10">
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="border-s-4 border-brand ps-2 text-xl font-extrabold">{name}</h2>
+        <h2 className="border-s-4 border-indigo-500 ps-2 text-xl font-extrabold">{name}</h2>
         <Link href={href} className="inline rounded-full bg-brand-tint px-3 py-1 text-sm font-bold text-brand transition-colors hover:bg-brand hover:text-white">عرض الكل ‹</Link>
       </div>
       <ul className="flex gap-3 overflow-x-auto pb-1">
