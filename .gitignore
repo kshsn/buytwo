@@ -47,3 +47,7 @@ next-env.d.ts
 /public/images
 
 /backups
+
+/e2e/.images
+/test-results
+/playwright-report
