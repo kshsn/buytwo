@@ -1,31 +1,31 @@
 import { CartLink } from "./cart-link";
+import { CategoryBar } from "./category-bar";
 import Link from "next/link";
 import { CityPicker } from "./city-picker";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-brand text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
-          <Link href="/" className="inline-flex items-center text-2xl font-extrabold tracking-wide">buytwo</Link>
-          <nav className="flex items-center gap-4 text-sm font-semibold">
-            <Link href="/category/women" className="inline-flex items-center px-1">نساء</Link>
-            <Link href="/category/kids" className="inline-flex items-center px-1">أطفال</Link>
-            <CartLink />
-          </nav>
-          <form action="/search" className="flex min-w-[200px] flex-1 items-center" role="search">
+      <div className="bg-ink text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2">
+          <Link href="/" className="inline-flex items-center text-3xl font-extrabold tracking-[0.2em]">BUYTWO</Link>
+          <form action="/search" className="order-last flex min-w-full flex-1 items-center sm:order-none sm:min-w-[240px]" role="search">
             <input
               name="q"
               type="search"
               placeholder="ابحث في المتجر"
               aria-label="ابحث في المتجر"
               required
-              className="w-full rounded-s bg-white px-3 text-ink"
+              className="w-full rounded-s-full bg-white px-4 text-ink"
               maxLength={80}
             />
-            <button type="submit" className="rounded-e bg-brand-dark px-4 font-bold">بحث</button>
+            <button type="submit" className="rounded-e-full bg-brand px-5 font-bold">بحث</button>
           </form>
+          <div className="ms-auto flex items-center text-sm font-semibold">
+            <CartLink />
+          </div>
         </div>
+        <CategoryBar />
       </div>
       <div className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1 text-sm">
