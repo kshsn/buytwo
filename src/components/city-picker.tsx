@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-export const CITIES = ["صنعاء", "عدن", "تعز", "إب", "الحديدة", "المكلا", "أخرى"] as const;
+import { CITIES } from "@/lib/cities";
 const KEY = "buytwo_city";
 
 // The chosen city lives in localStorage; when storage is blocked it is kept in

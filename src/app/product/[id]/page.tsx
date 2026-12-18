@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { AddToCart } from "@/components/add-to-cart";
 import { GridSkeleton } from "@/components/grid-skeleton";
 import { ProductImage } from "@/components/product-image";
 import { ReturnPolicy } from "@/components/return-policy";
@@ -43,18 +44,7 @@ async function ProductContent({ params }: Props) {
           <p className="text-sm text-muted">الشحن 10$ للطلب الواحد · الأسعار بالدولار الأمريكي</p>
         </div>
 
-        <section aria-labelledby="sizes">
-          <h2 id="sizes" className="mb-2 font-bold">المقاسات</h2>
-          {p.sizes.length ? (
-            <ul className="flex flex-wrap gap-2">
-              {p.sizes.map((s) => (
-                <li key={s} className="rounded border border-line bg-white px-3 py-2 text-sm">{s}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-muted">مقاس واحد</p>
-          )}
-        </section>
+        <AddToCart productId={p.id} title={p.title} image={p.images[0] ?? null} code={p.code} sizes={p.sizes} singleCents={p.singleCents} multiCents={p.multiCents} />
 
         <SizeGuide category={p.category} />
 

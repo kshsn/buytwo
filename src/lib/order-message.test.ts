@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { buildOrderMessage, orderRef } from "./order-message";
+
+const order = {
+  number: 42, city: "عدن", customerName: "سارة", totalCents: 5800, logisticsCents: 1000,
+  items: [
+    { title: "فستان", code: "B0H2HQFHV6", sourceUrl: "https://www.amazon.eg/dp/B0H2HQFHV6", size: "M", quantity: 1, unitCents: 2400 },
+    { title: "حجاب", code: "B0AAAAAAAA", size: "", quantity: 1, unitCents: 2400 },
+  ],
+};
+
+describe("buildOrderMessage", () => {
+  const text = buildOrderMessage(order);
+  it("has the order number, city, total and return reminder", () => {
+    expect(orderRef(42)).toBe("BT-00042");
+    expect(text).toContain("BT-00042");
+    expect(text).toContain("عدن");
+    expect(text).toContain("$58.00");
+    expect(text).toContain("10 أيام");
+  });
+  it("lists each item with its code and link, size only when there is one", () => {
+    expect(text).toContain("B0H2HQFHV6 — https://www.amazon.eg/dp/B0H2HQFHV6");
+    expect(text).toContain("المقاس: M");
+    expect(text.split("المقاس").length - 1).toBe(1);
+  });
+  it("uses the configured number of return days", () => expect(buildOrderMessage(order, 14)).toContain("14 أيام"));
+});

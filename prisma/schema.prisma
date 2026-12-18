@@ -59,3 +59,39 @@ model FxRate {
   egpPerUsd Decimal  @db.Decimal(12, 6)
   fetchedAt DateTime @default(now())
 }
+
+model Order {
+  id             String      @id @default(cuid())
+  number         Int         @unique @default(autoincrement())
+  idempotencyKey String      @unique
+  customerName   String
+  phone          String
+  city           String
+  status         String      @default("new") // new | slip_received | verified | bought | shipped
+  itemsCents     Int
+  logisticsCents Int
+  totalCents     Int
+  egpPerUsd      Decimal     @db.Decimal(12, 6)
+  multiApplied   Boolean
+  lockedAt       DateTime    @default(now())
+  items          OrderItem[]
+
+  @@index([lockedAt])
+}
+
+model OrderItem {
+  id         String  @id @default(cuid())
+  orderId    String
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId  String?
+  code       String  // source item code (ASIN / SKU)
+  title      String
+  sourceUrl  String?
+  size       String
+  quantity   Int
+  unitCents  Int     // locked price per unit
+  lineCents  Int
+  flag       String? // refund_or_replace when out of stock
+
+  @@index([orderId])
+}
