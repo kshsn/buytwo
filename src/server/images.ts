@@ -18,6 +18,10 @@ function allowed(url: string): boolean {
   }
 }
 
+// Normal copies are 1200 px wide. High-quality copies (product galleries) are 1600 px, sharper,
+// named "hq-<hash>.webp", and refused when the source is narrower than minWidth.
+export type StoreOptions = { hq?: boolean; minWidth?: number };
+
 const inflight = new Map<string, Promise<string>>();
 
 // Copies a source image to our own disk as webp. Returns the public path
@@ -27,9 +31,10 @@ export async function storeImage(
   url: string,
   dir: string,
   fetcher: Fetcher = fetch,
+  opts: StoreOptions = {},
 ): Promise<string | null> {
   if (!url || !allowed(url)) return null; // https and known shop image hosts only
-  const name = createHash("sha256").update(url).digest("hex").slice(0, 32) + ".webp";
+  const name = (opts.hq ? "hq-" : "") + createHash("sha256").update(url).digest("hex").slice(0, 32) + ".webp";
   const target = path.join(dir, name);
   const publicPath = `/images/${name}`;
 
@@ -49,7 +54,9 @@ export async function storeImage(
       if (declared > MAX_BYTES) throw new Error("image too large");
       const input = Buffer.from(await res.arrayBuffer());
       if (input.length > MAX_BYTES) throw new Error("image too large");
-      const output = await sharp(input, { limitInputPixels: 40_000_000 }).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+      const img = sharp(input, { limitInputPixels: 40_000_000 });
+      if (opts.minWidth && ((await img.metadata()).width ?? 0) < opts.minWidth) throw new Error("image too small");
+      const output = await img.resize({ width: opts.hq ? 1600 : 1200, withoutEnlargement: true }).webp({ quality: opts.hq ? 88 : 80 }).toBuffer();
       await mkdir(dir, { recursive: true });
       const tmp = `${target}.${process.pid}.tmp`;
       try {
