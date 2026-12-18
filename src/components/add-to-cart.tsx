@@ -46,7 +46,7 @@ export function AddToCart(p: AddToCartProps) {
         </fieldset>
       )}
       {error && <p role="alert" className="text-sm text-brand-dark">{error}</p>}
-      <button type="button" onClick={onAdd} className="w-full rounded bg-brand px-6 py-3 font-bold text-white">أضف إلى السلة</button>
+      <button type="button" onClick={onAdd} className="shiny w-full rounded-full bg-gradient-to-l from-brand to-brand-dark px-6 py-3 text-lg font-extrabold text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:shadow-xl active:scale-95">أضف إلى السلة</button>
       {added && (
         <p role="status" className="text-sm">
           تمت الإضافة. <Link href="/cart" className="inline font-bold text-brand underline">عرض السلة</Link>
