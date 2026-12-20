@@ -10,6 +10,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { ReturnPolicy } from "@/components/return-policy";
 import { SizeGuide } from "@/components/size-guide";
 import { formatUsd } from "@/lib/money";
+import { productInquiryMessage, whatsappLink } from "@/lib/whatsapp";
 import { getDb } from "@/server/db";
 import { getProductPage, relatedProducts, rulesFromEnv } from "@/server/storefront";
 
@@ -24,6 +25,7 @@ async function ProductContent({ params }: Props) {
   const p = await getProductPage(getDb(), id, rules);
   if (!p) notFound(); // hidden, removed or unknown: Arabic "not available" page
   const related = await relatedProducts(getDb(), p.id, p.category, rules);
+  const ask = whatsappLink(process.env.WHATSAPP_NUMBER, productInquiryMessage({ title: p.title, code: p.code, price: formatUsd(p.singleCents) }));
 
   return (
     <>
@@ -45,6 +47,10 @@ async function ProductContent({ params }: Props) {
         </div>
 
         <AddToCart productId={p.id} title={p.title} image={p.images[0] ?? null} code={p.code} sizes={p.sizes} singleCents={p.singleCents} multiCents={p.multiCents} />
+
+        {ask && (
+          <a href={ask} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-full border-2 border-wa px-6 py-2 font-bold text-wa transition-colors hover:bg-wa hover:text-white">اسأل عن هذا المنتج عبر واتساب</a>
+        )}
 
         <SizeGuide category={p.category} />
 
