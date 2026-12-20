@@ -5,7 +5,7 @@ import { createTestDb } from "./test-db";
 
 let ctx: Awaited<ReturnType<typeof createTestDb>>;
 const gallery = (...ids: string[]) => ids.map((i) => `"hiRes":"https://m.media-amazon.com/images/I/${i}._AC_SL1248_.jpg"`).join(",");
-const facts = `<span id="acrPopover" title="4.5 من 5 نجوم"></span><span id="acrCustomerReviewText">(120)</span><span class="a-price a-text-price"><span class="a-offscreen">جنيه1,000.00</span></span>`;
+const facts = `<span id="acrPopover" title="4.5 من 5 نجوم"></span><span id="acrCustomerReviewText">(120)</span><span class="a-price a-text-price" data-a-strike="true"><span class="a-offscreen"><span dir="rtl">جنيه</span>1,000.00</span><span aria-hidden="true">1,000.00</span></span>`;
 
 beforeAll(async () => {
   ctx = await createTestDb();

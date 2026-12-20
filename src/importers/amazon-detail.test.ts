@@ -53,3 +53,12 @@ describe("parseAmazonDetails", () => {
   });
   it("reads Arabic digits in a rating", () => expect(parseAmazonDetails('<span id="acrPopover" title="٤٫٢ من ٥ نجوم"></span>').rating).toBe(4.2));
 });
+
+describe("parseAmazonDetails old price in Amazon's nested markup", () => {
+  const nested = '<span class="a-price a-text-price apex-basisprice-value" data-a-size="s" data-a-strike="true" data-a-color="secondary"><span class="a-offscreen"><span dir="rtl">جنيه</span>\u200e580.00\u200e</span><span aria-hidden="true" dir="ltr"><span dir="rtl">جنيه</span>\u200e580.00\u200e</span></span>';
+  it("reads the old price when a currency span is nested inside", () => expect(parseAmazonDetails(nested).listPriceEgp).toBe(580));
+  it("does not take the current price, which is not struck through", () => {
+    const current = '<span class="a-price a-text-price apex-pricetopay-value" data-a-size="s"><span class="a-offscreen"></span><span aria-hidden="true" dir="ltr">559.00</span></span>';
+    expect(parseAmazonDetails(current).listPriceEgp).toBeNull();
+  });
+});
