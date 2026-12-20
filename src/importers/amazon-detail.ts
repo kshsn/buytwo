@@ -70,8 +70,9 @@ export function parseAmazonDetails(html: string): DetailData {
   const reviewNum = reviewText ? Number(latin(reviewText)) : NaN;
   const reviewCount = Number.isFinite(reviewNum) && reviewNum >= 0 ? Math.round(reviewNum) : null;
 
-  const listText = /class="a-price a-text-price"[^>]*>\s*<span class="a-offscreen">([^<]+)</.exec(html)?.[1];
-  const listNum = listText ? Number(latin(decode(listText)).replace(/[^\d.]/g, "")) : NaN;
+  // the struck-through old price; Amazon nests a currency <span> inside the offscreen text
+  const listText = /data-a-strike="true"[^>]*>\s*<span class="a-offscreen">([\s\S]*?)<\/span>(?=\s*(?:<span aria-hidden|<\/span>))/.exec(html)?.[1];
+  const listNum = listText ? Number(latin(decode(listText.replace(/<[^>]+>/g, " "))).replace(/[^\d.]/g, "")) : NaN;
   const listPriceEgp = Number.isFinite(listNum) && listNum > 0 ? listNum : null;
 
   const start = html.indexOf('id="productFactsDesktopExpander"');
