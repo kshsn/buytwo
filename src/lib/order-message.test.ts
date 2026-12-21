@@ -15,7 +15,7 @@ describe("buildOrderMessage", () => {
     expect(orderRef(42)).toBe("GH-00042");
     expect(text).toContain("GH-00042");
     expect(text).toContain("عدن");
-    expect(text).toContain("$58.00");
+    expect(text).toContain("217.50 ر.س");
     expect(text).toContain("10 أيام");
   });
   it("lists each item with its code and link, size only when there is one", () => {

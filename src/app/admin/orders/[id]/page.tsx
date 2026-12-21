@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { OrderActions } from "@/components/order-actions";
-import { formatUsd } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { orderRef } from "@/lib/order-message";
 import { STATUSES } from "@/server/admin-orders";
 import { getAdminId } from "@/server/admin-session";
@@ -39,12 +39,12 @@ async function Detail({ params }: Props) {
         {o.items.map((i) => (
           <li key={i.id} className="rounded border border-line bg-white p-3 text-sm">
             <p className="font-bold">{i.title}</p>
-            <p>الرمز: <bdi>{i.code}</bdi>{i.size && ` · المقاس: ${i.size}`} · الكمية {i.quantity} · {formatUsd(i.lineCents)}</p>
+            <p>الرمز: <bdi>{i.code}</bdi>{i.size && ` · المقاس: ${i.size}`} · الكمية {i.quantity} · {formatPrice(i.lineCents)}</p>
             {i.sourceUrl && <a href={i.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline text-brand underline">رابط المنتج</a>}
           </li>
         ))}
       </ul>
-      <p className="font-bold">الشحن {formatUsd(o.logisticsCents)} · الإجمالي {formatUsd(o.totalCents)}</p>
+      <p className="font-bold">الشحن {formatPrice(o.logisticsCents)} · الإجمالي {formatPrice(o.totalCents)}</p>
       <OrderActions orderId={o.id} next={next} nextLabel={next ? NEXT_LABEL[next] : null} canReturn={o.status === "shipped" && !o.returnRequestedAt} />
       <ol className="text-sm text-muted">
         {o.events.map((e) => <li key={e.id}>{LABELS[e.status] ?? e.status} — {e.at.toLocaleString("ar")}</li>)}

@@ -9,7 +9,7 @@ import { RatingStars } from "@/components/rating-stars";
 import { ProductGallery } from "@/components/product-gallery";
 import { ReturnPolicy } from "@/components/return-policy";
 import { SizeGuide } from "@/components/size-guide";
-import { formatUsd } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { productInquiryMessage, whatsappLink } from "@/lib/whatsapp";
 import { getDb } from "@/server/db";
 import { getProductPage, relatedProducts, rulesFromEnv } from "@/server/storefront";
@@ -25,7 +25,7 @@ async function ProductContent({ params }: Props) {
   const p = await getProductPage(getDb(), id, rules);
   if (!p) notFound(); // hidden, removed or unknown: Arabic "not available" page
   const related = await relatedProducts(getDb(), p.id, p.category, rules);
-  const ask = whatsappLink(process.env.WHATSAPP_NUMBER, productInquiryMessage({ title: p.title, code: p.code, price: formatUsd(p.singleCents) }));
+  const ask = whatsappLink(process.env.WHATSAPP_NUMBER, productInquiryMessage({ title: p.title, code: p.code, price: formatPrice(p.singleCents) }));
 
   return (
     <>
@@ -38,12 +38,12 @@ async function ProductContent({ params }: Props) {
         {p.rating !== null && <RatingStars rating={p.rating} count={p.reviewCount} />}
         <div>
           <p className="flex flex-wrap items-center gap-2 text-3xl font-extrabold text-brand">
-            {formatUsd(p.singleCents)}
-            {p.oldSingleCents !== null && <del className="text-lg font-normal text-muted">{formatUsd(p.oldSingleCents)}</del>}
+            {formatPrice(p.singleCents)}
+            {p.oldSingleCents !== null && <del className="text-lg font-normal text-muted">{formatPrice(p.oldSingleCents)}</del>}
             {p.discountPct !== null && <span className="rounded bg-brand px-2 py-0.5 text-sm font-bold text-white">-{p.discountPct}%</span>}
           </p>
-          <p className="text-sm">أضف قطعة ثانية أو أكثر: كل قطعة إضافية بـ <strong>{formatUsd(p.multiCents)}</strong></p>
-          <p className="text-sm text-muted">الشحن 10$ للطلب الواحد · الأسعار بالدولار الأمريكي</p>
+          <p className="text-sm">أضف قطعة ثانية أو أكثر: كل قطعة إضافية بـ <strong>{formatPrice(p.multiCents)}</strong></p>
+          <p className="text-sm text-muted">الشحن 37.50 ر.س للطلب الواحد · الأسعار بالريال السعودي</p>
         </div>
 
         <AddToCart productId={p.id} title={p.title} image={p.images[0] ?? null} code={p.code} sizes={p.sizes} singleCents={p.singleCents} multiCents={p.multiCents} />

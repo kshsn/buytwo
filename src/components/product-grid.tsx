@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatUsd } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import type { Card } from "@/server/storefront";
 import { ProductImage } from "./product-image";
 
@@ -22,7 +22,7 @@ export function ProductGrid({ items }: ProductGridProps) {
             </div>
             <div className="space-y-1 p-3">
               <h3 className="line-clamp-2 text-sm">{p.title}</h3>
-              <p className="inline-block rounded-full bg-brand px-3 py-0.5 text-lg font-extrabold text-white">{formatUsd(p.priceCents)}</p>
+              <p className="inline-block rounded-full bg-brand px-3 py-0.5 text-lg font-extrabold text-white">{formatPrice(p.priceCents)}</p>
             </div>
           </Link>
         </li>

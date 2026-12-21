@@ -32,7 +32,8 @@ function valid(n: number) {
 // Price of one item in cents, or null when it cannot be priced (item gets hidden).
 export function unitPriceCents(priceEgp: number, egpPerUsd: number, margin: number): number | null {
   if (!valid(priceEgp) || !valid(egpPerUsd) || !valid(margin)) return null;
-  return Math.round((priceEgp / egpPerUsd) * margin * 100);
+  // a multiple of 4 cents converts to riyals exactly, so line totals always add up on screen
+  return Math.round(((priceEgp / egpPerUsd) * margin * 100) / 4) * 4;
 }
 
 // With 2+ pieces in the cart, the single most expensive piece keeps the single price and every

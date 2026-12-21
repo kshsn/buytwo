@@ -27,7 +27,7 @@ async function CollectionContent({ params, searchParams }: Props) {
 
   return (
     <div>
-      <PageHero title={col.name} subtitle={`${col.blurb} · ${data.total} منتجًا · الأسعار بالدولار الأمريكي`} />
+      <PageHero title={col.name} subtitle={`${col.blurb} · ${data.total} منتجًا · الأسعار بالريال السعودي`} />
       {data.items.length === 0 ? (
         <EmptyState>{data.noRate ? "الأسعار قيد التحديث، عد بعد قليل." : "لا توجد منتجات في هذا القسم بعد."}</EmptyState>
       ) : (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatUsd } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import type { Card } from "@/server/storefront";
 import { ProductImage } from "./product-image";
 
@@ -23,7 +23,7 @@ export function CategoryRail({ href, name, items }: CategoryRailProps) {
           <li key={p.id} className="card-lift w-32 shrink-0 overflow-hidden rounded-lg sm:w-40">
             <Link href={`/product/${p.id}`} className="plain block">
               <ProductImage src={p.image} alt={p.title} className="aspect-[3/4] w-full" />
-              <p className="py-1 text-center font-extrabold text-brand">{formatUsd(p.priceCents)}</p>
+              <p className="py-1 text-center font-extrabold text-brand">{formatPrice(p.priceCents)}</p>
             </Link>
           </li>
         ))}
