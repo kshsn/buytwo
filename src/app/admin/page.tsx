@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { formatUsd } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { loadConfig } from "@/lib/config";
 import { getAdminId } from "@/server/admin-session";
 import { listOrders } from "@/server/admin-orders";
@@ -57,7 +57,7 @@ async function AdminContent({ searchParams }: Props) {
               <Link href={`/admin/orders/${o.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded border border-line bg-white p-3">
                 <span className="font-bold">GH-{String(o.number).padStart(5, "0")}</span>
                 <span>{o.city}</span>
-                <span>{formatUsd(o.totalCents)}</span>
+                <span>{formatPrice(o.totalCents)}</span>
                 <span>{LABELS[o.status] ?? o.status}</span>
                 {o.overdue && <span className="font-bold text-brand-dark">متأخر</span>}
                 {o.returnRequested && <span>طلب إرجاع</span>}
