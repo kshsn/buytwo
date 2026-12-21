@@ -125,7 +125,7 @@ test.describe("flow 3: admin handles an order", () => {
     await page.getByRole("button", { name: "دخول" }).click();
     await expect(page).toHaveURL(/\/admin$/);
 
-    await page.getByRole("link", { name: new RegExp(`BT-${String(number).padStart(5, "0")}`) }).click();
+    await page.getByRole("link", { name: new RegExp(`GH-${String(number).padStart(5, "0")}`) }).click();
     await expect(page.getByText("E2EAAA0001")).toBeVisible();
     await expect(page.getByRole("button", { name: "تم الشراء من المتجر" })).toHaveCount(0); // not before verified
 
