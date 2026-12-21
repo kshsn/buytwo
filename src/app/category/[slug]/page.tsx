@@ -44,7 +44,7 @@ async function CategoryContent({ params, searchParams }: Props) {
     <div className={cat.ages ? "grid gap-6 lg:grid-cols-[16rem_1fr]" : ""}>
       {cat.ages && <AgeFilter base={base} selected={ages} />}
       <div>
-        <PageHero title={`${cat.name}${shortcut ? ` · ${shortcut}` : ""}`} subtitle={`${data.total} منتجًا · الأسعار بالدولار الأمريكي`} />
+        <PageHero title={`${cat.name}${shortcut ? ` · ${shortcut}` : ""}`} subtitle={`${data.total} منتجًا · الأسعار بالريال السعودي`} />
         {data.items.length === 0 ? (
           <EmptyState>
             {data.noRate ? (
