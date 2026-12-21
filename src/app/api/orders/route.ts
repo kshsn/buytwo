@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       return Response.json({ error: r.error, removed: r.removed }, { status });
     }
     const cfg = loadConfig();
-    const text = buildOrderMessage(r.order, cfg.RETURN_DAYS);
+    const text = buildOrderMessage(r.order, cfg.RETURN_DAYS, cfg.SITE_URL);
     return Response.json({
       number: r.order.number,
       totalCents: r.order.totalCents,
