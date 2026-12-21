@@ -1,6 +1,6 @@
 import { formatUsd } from "./money";
 
-export type MessageItem = { title: string; code: string; sourceUrl?: string | null; size: string; quantity: number; unitCents: number; lineCents?: number };
+export type MessageItem = { title: string; code: string; productId?: string | null; size: string; quantity: number; unitCents: number; lineCents?: number };
 
 export type MessageOrder = {
   number: number;
@@ -13,12 +13,14 @@ export type MessageOrder = {
 
 export const orderRef = (n: number) => `GH-${String(n).padStart(5, "0")}`;
 
-// The one pre-filled WhatsApp message the agent receives.
-export function buildOrderMessage(o: MessageOrder, returnDays = 10): string {
+// The one pre-filled WhatsApp message the agent receives. The customer sends it, so it links
+// to our own product page, never to the shop we buy from.
+export function buildOrderMessage(o: MessageOrder, returnDays = 10, siteUrl?: string): string {
+  const base = siteUrl?.replace(/\/+$/, "");
   const lines = o.items.map((i, n) =>
     [
       `${n + 1}) ${i.title}`,
-      `   الرمز: ${i.code}${i.sourceUrl ? ` — ${i.sourceUrl}` : ""}`,
+      `   الرمز: ${i.code}${base && i.productId ? ` — ${base}/product/${i.productId}` : ""}`,
       `   ${i.size ? `المقاس: ${i.size} · ` : ""}الكمية: ${i.quantity} · المجموع ${formatUsd(i.lineCents ?? i.unitCents * i.quantity)}`,
     ].join("\n"),
   );
