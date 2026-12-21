@@ -12,8 +12,8 @@ const order = {
 describe("buildOrderMessage", () => {
   const text = buildOrderMessage(order);
   it("has the order number, city, total and return reminder", () => {
-    expect(orderRef(42)).toBe("BT-00042");
-    expect(text).toContain("BT-00042");
+    expect(orderRef(42)).toBe("GH-00042");
+    expect(text).toContain("GH-00042");
     expect(text).toContain("عدن");
     expect(text).toContain("$58.00");
     expect(text).toContain("10 أيام");
