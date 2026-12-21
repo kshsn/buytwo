@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { cartTotals } from "@/lib/cart";
 import { CITIES } from "@/lib/cities";
-import { formatUsd } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { useCart } from "@/lib/use-cart";
 import { ProductImage } from "./product-image";
 
@@ -78,7 +78,7 @@ export function CartView() {
             <div className="flex-1 space-y-1">
               <p className="line-clamp-2 font-bold">{l.title}</p>
               <p className="text-sm text-muted">الرمز: <bdi>{l.code}</bdi>{l.size && ` · المقاس: ${l.size}`}</p>
-              <p className="font-bold text-brand">{formatUsd(totals.lineCents[i])}</p>
+              <p className="font-bold text-brand">{formatPrice(totals.lineCents[i])}</p>
               <div className="flex items-center gap-2">
                 <button type="button" aria-label="إنقاص الكمية" onClick={() => setQty(l.productId, l.size, l.quantity - 1)} className="w-11 rounded border border-line">−</button>
                 <span aria-live="polite">{l.quantity}</span>
@@ -93,9 +93,9 @@ export function CartView() {
       <div className="space-y-3 rounded border border-line bg-white p-4">
         <p className="text-sm">{totals.multi ? "تم تخفيض سعر القطع الإضافية" : "أضف قطعة ثانية لتحصل على سعر أقل للقطع الإضافية"}</p>
         <dl className="space-y-1 text-sm">
-          <div className="flex justify-between"><dt>المنتجات</dt><dd>{formatUsd(totals.itemsCents)}</dd></div>
-          <div className="flex justify-between"><dt>الشحن (مرة واحدة)</dt><dd>{formatUsd(totals.logisticsCents)}</dd></div>
-          <div className="flex justify-between border-t border-line pt-1 text-lg font-bold"><dt>الإجمالي</dt><dd>{formatUsd(totals.totalCents)}</dd></div>
+          <div className="flex justify-between"><dt>المنتجات</dt><dd>{formatPrice(totals.itemsCents)}</dd></div>
+          <div className="flex justify-between"><dt>الشحن (مرة واحدة)</dt><dd>{formatPrice(totals.logisticsCents)}</dd></div>
+          <div className="flex justify-between border-t border-line pt-1 text-lg font-bold"><dt>الإجمالي</dt><dd>{formatPrice(totals.totalCents)}</dd></div>
         </dl>
         <label className="block text-sm">الاسم
           <input required minLength={2} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
