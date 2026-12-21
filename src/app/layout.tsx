@@ -10,7 +10,7 @@ import "./globals.css";
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 
 export const metadata: Metadata = {
-  title: "buytwo — تسوّق من مصر ونوصّل إلى اليمن",
+  title: "gatehub — تسوّق من مصر ونوصّل إلى اليمن",
   description: "تسوّق ملابس النساء والأطفال من مصر ونوصّلها لك إلى اليمن خلال أسبوع من تأكيد الدفع.",
 };
 
