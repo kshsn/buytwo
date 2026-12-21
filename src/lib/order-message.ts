@@ -1,4 +1,4 @@
-import { formatUsd } from "./money";
+import { formatPrice } from "./money";
 
 export type MessageItem = { title: string; code: string; productId?: string | null; size: string; quantity: number; unitCents: number; lineCents?: number };
 
@@ -21,7 +21,7 @@ export function buildOrderMessage(o: MessageOrder, returnDays = 10, siteUrl?: st
     [
       `${n + 1}) ${i.title}`,
       `   الرمز: ${i.code}${base && i.productId ? ` — ${base}/product/${i.productId}` : ""}`,
-      `   ${i.size ? `المقاس: ${i.size} · ` : ""}الكمية: ${i.quantity} · المجموع ${formatUsd(i.lineCents ?? i.unitCents * i.quantity)}`,
+      `   ${i.size ? `المقاس: ${i.size} · ` : ""}الكمية: ${i.quantity} · المجموع ${formatPrice(i.lineCents ?? i.unitCents * i.quantity)}`,
     ].join("\n"),
   );
   return [
@@ -31,8 +31,8 @@ export function buildOrderMessage(o: MessageOrder, returnDays = 10, siteUrl?: st
     "",
     ...lines,
     "",
-    `الشحن: ${formatUsd(o.logisticsCents)}`,
-    `الإجمالي: ${formatUsd(o.totalCents)}`,
+    `الشحن: ${formatPrice(o.logisticsCents)}`,
+    `الإجمالي: ${formatPrice(o.totalCents)}`,
     "",
     `سأرسل صورة سند التحويل الآن. (الإرجاع خلال ${returnDays} أيام وأجرة شحن الإرجاع على العميل)`,
   ].join("\n");
