@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl space-y-1 px-4 py-6 text-sm">
         <p className="text-lg font-bold">gatehub</p>
         <p>نشتري لك من مصر ونوصّل إلى اليمن</p>
-        <p>الأسعار بالدولار الأمريكي · الشحن 10$ للطلب الواحد</p>
+        <p>الأسعار بالريال السعودي · الشحن 37.50 ر.س للطلب الواحد</p>
         <ReturnPolicy />
       </div>
     </footer>
