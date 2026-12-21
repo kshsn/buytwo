@@ -9,7 +9,7 @@ import { listOrders } from "@/server/admin-orders";
 import { getAdminStatus } from "@/server/admin-status";
 import { getDb } from "@/server/db";
 
-export const metadata = { title: "لوحة المشرف — buytwo", robots: { index: false } };
+export const metadata = { title: "لوحة المشرف — gatehub", robots: { index: false } };
 
 interface Props {
   searchParams: Promise<{ q?: string; overdue?: string }>;
@@ -55,7 +55,7 @@ async function AdminContent({ searchParams }: Props) {
           {orders.ok && orders.orders.map((o) => (
             <li key={o.id}>
               <Link href={`/admin/orders/${o.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded border border-line bg-white p-3">
-                <span className="font-bold">BT-{String(o.number).padStart(5, "0")}</span>
+                <span className="font-bold">GH-{String(o.number).padStart(5, "0")}</span>
                 <span>{o.city}</span>
                 <span>{formatUsd(o.totalCents)}</span>
                 <span>{LABELS[o.status] ?? o.status}</span>

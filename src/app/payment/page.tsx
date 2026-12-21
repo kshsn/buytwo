@@ -4,7 +4,7 @@ import { CopyButton } from "@/components/copy-button";
 import { ProductImage } from "@/components/product-image";
 import { ReturnPolicy } from "@/components/return-policy";
 
-export const metadata = { title: "الدفع — buytwo" };
+export const metadata = { title: "الدفع — gatehub" };
 
 async function PaymentContent() {
   await connection();

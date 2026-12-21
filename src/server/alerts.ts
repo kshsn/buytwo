@@ -15,7 +15,7 @@ export function makeEmailAlert(cfg: Pick<Config, "SMTP_URL" | "ALERT_EMAIL_TO">)
     await transport.sendMail({
       from: cfg.ALERT_EMAIL_TO,
       to: cfg.ALERT_EMAIL_TO,
-      subject: `[buytwo] ${subject}`,
+      subject: `[gatehub] ${subject}`,
       text: body,
     });
   };

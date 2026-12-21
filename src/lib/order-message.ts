@@ -11,7 +11,7 @@ export type MessageOrder = {
   items: MessageItem[];
 };
 
-export const orderRef = (n: number) => `BT-${String(n).padStart(5, "0")}`;
+export const orderRef = (n: number) => `GH-${String(n).padStart(5, "0")}`;
 
 // The one pre-filled WhatsApp message the agent receives.
 export function buildOrderMessage(o: MessageOrder, returnDays = 10): string {
