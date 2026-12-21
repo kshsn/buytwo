@@ -8,7 +8,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40">
       <div className="bg-gradient-to-l from-[#0d0b2e] via-[#1c1757] to-[#0d0b2e] text-white shadow-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2">
-          <Link href="/" className="inline-flex items-center text-3xl font-extrabold tracking-wide text-white transition-transform hover:scale-105">buytwo</Link>
+          <Link href="/" className="inline-flex items-center text-3xl font-extrabold tracking-wide text-white transition-transform hover:scale-105">gatehub</Link>
           <form action="/search" className="order-last flex min-w-full flex-1 items-center sm:order-none sm:min-w-[240px]" role="search">
             <input
               name="q"
