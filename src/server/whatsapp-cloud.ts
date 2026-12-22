@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const GRAPH = "https://graph.facebook.com/v21.0";
 const DIALOG360 = "https://waba-v2.360dialog.io";
 
-export type Provider = "meta" | "360dialog";
+export type Provider = "meta" | "360dialog" | "twilio";
 export type CloudConfig = { token: string; phoneId?: string; provider?: Provider };
 export type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string }) => Promise<{ ok: boolean; status: number }>;
 
