@@ -1,3 +1,4 @@
+import { defaultSizes } from "@/lib/default-sizes";
 import { collectionWhere, type CollectionSlug } from "@/lib/collections";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { loadConfig } from "@/lib/config";
@@ -73,7 +74,7 @@ export async function getProductPage(db: PrismaClient, id: string, rules: Pricin
     id: p.id,
     title: p.title,
     images: p.images,
-    sizes: p.sizes,
+    sizes: p.sizes.length ? p.sizes : defaultSizes(p.category),
     category: p.category,
     code: p.sourceId,
     singleCents: single,

@@ -1,5 +1,5 @@
 import type { PrismaClient } from "@/generated/prisma/client";
-import { parseAmazonDetails, parseAmazonGallery, type DetailHtml } from "@/importers/amazon-detail";
+import { parseAmazonDetails, parseAmazonSizes, parseAmazonGallery, type DetailHtml } from "@/importers/amazon-detail";
 import { discountPercent } from "@/lib/discount";
 import { evaluate } from "@/lib/filters";
 
@@ -49,7 +49,9 @@ export async function enrichImages(db: PrismaClient, deps: EnrichDeps): Promise<
     for (const s of stored) if (await deps.isClean(s)) clean.push(s);
     const publish = clean.length >= minClean && evaluate({ title: p.title, priceEgp: Number(p.priceEgp), images: clean }, blocked).publish;
     const d = parseAmazonDetails(page.html);
+    const sizes = parseAmazonSizes(page.html);
     const details = {
+      ...(sizes.length ? { sizes } : {}),
       rating: d.rating,
       reviewCount: d.reviewCount,
       listPriceEgp: d.listPriceEgp,

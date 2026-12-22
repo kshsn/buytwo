@@ -47,6 +47,19 @@ export async function withDetailFetcher<T>(run: (get: (asin: string) => Promise<
   }
 }
 
+// The size choices of an Amazon product page (the size_name variation), in page order, no duplicates.
+export function parseAmazonSizes(html: string): string[] {
+  const out: string[] = [];
+  const add = (raw: string) => {
+    const v = decode(raw.replace(/<[^>]+>/g, " "));
+    if (v && v.length <= 30 && !out.includes(v) && out.length < 20) out.push(v);
+  };
+  const json = /"variationValues"\s*:\s*\{[^}]*?"size_name"\s*:\s*\[([^\]]*)\]/.exec(html)?.[1];
+  if (json) for (const m of json.matchAll(/"((?:[^"\\]|\\.)*)"/g)) add(m[1].replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))));
+  if (out.length === 0) for (const m of html.matchAll(/<option[^>]*id="native_size_name_\d+"[^>]*>([\s\S]*?)<\/option>/g)) add(m[1]);
+  return out;
+}
+
 export type DetailData = {
   rating: number | null; // 0-5
   reviewCount: number | null;

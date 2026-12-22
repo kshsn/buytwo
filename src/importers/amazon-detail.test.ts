@@ -62,3 +62,17 @@ describe("parseAmazonDetails old price in Amazon's nested markup", () => {
     expect(parseAmazonDetails(current).listPriceEgp).toBeNull();
   });
 });
+
+import { parseAmazonSizes } from "./amazon-detail";
+
+describe("parseAmazonSizes", () => {
+  it("reads the size variation values", () => {
+    expect(parseAmazonSizes(`"variationValues":{"color_name":["Red"],"size_name":["S","M","L","M"]}`)).toEqual(["S", "M", "L"]);
+  });
+  it("falls back to the size dropdown", () => {
+    expect(parseAmazonSizes(`<option value="0,B0X" id="native_size_name_0">40</option><option id="native_size_name_1">41</option>`)).toEqual(["40", "41"]);
+  });
+  it("returns nothing when the product has no sizes", () => {
+    expect(parseAmazonSizes("<html></html>")).toEqual([]);
+  });
+});
