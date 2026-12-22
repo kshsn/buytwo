@@ -29,10 +29,10 @@ async function ProductContent({ params }: Props) {
 
   return (
     <>
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <ProductGallery images={p.images} alt={p.title} />
 
-      <div className="space-y-4 rounded-2xl bg-white p-5 shadow-sm">
+      <div className="min-w-0 space-y-4 rounded-2xl bg-white p-5 shadow-sm">
         <h1 className="text-2xl font-bold">{p.title}</h1>
         <p className="text-sm text-muted">رمز المنتج: <bdi className="font-mono">{p.code}</bdi></p>
         {p.rating !== null && <RatingStars rating={p.rating} count={p.reviewCount} />}
