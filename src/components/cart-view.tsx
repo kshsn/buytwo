@@ -7,6 +7,7 @@ import { CITIES } from "@/lib/cities";
 import { normalizeDigits } from "@/lib/digits";
 import { formatPrice } from "@/lib/money";
 import { useCart } from "@/lib/use-cart";
+import { CartSendBar } from "./cart-send-bar";
 import { ProductImage } from "./product-image";
 
 type Phase = "idle" | "sending" | "error" | "invalid" | "unavailable" | "sent";
@@ -72,7 +73,7 @@ export function CartView() {
   }
 
   return (
-    <form onSubmit={send} className="grid gap-6 pb-20 lg:grid-cols-[2fr_1fr] md:pb-0">
+    <form id="cart-form" onSubmit={send} className="grid gap-6 pb-20 lg:grid-cols-[2fr_1fr] md:pb-0">
       <ul className="space-y-3">
         {cart.map((l, i) => (
           <li key={`${l.productId}|${l.size}`} className="flex gap-3 rounded border border-line bg-white p-3">
@@ -120,16 +121,7 @@ export function CartView() {
         <p className="text-xs text-muted">السعر النهائي يُحسب عند الإرسال بسعر الصرف اليوم ويُثبَّت في طلبك.</p>
       </div>
 
-      {/* Phones: total and the send button stay in view while the customer fills the form. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.12)] md:hidden">
-        <p className="text-sm leading-tight">
-          <span className="block text-muted">الإجمالي</span>
-          <strong className="text-lg text-brand">{formatPrice(totals.totalCents)}</strong>
-        </p>
-        <button type="submit" disabled={phase === "sending"} className="min-h-12 rounded-full bg-wa px-6 font-extrabold text-white disabled:opacity-60">
-          {phase === "sending" ? "جارٍ الحفظ…" : "إتمام الطلب"}
-        </button>
-      </div>
+      <CartSendBar formId="cart-form" totalCents={totals.totalCents} sending={phase === "sending"} />
     </form>
   );
 }
