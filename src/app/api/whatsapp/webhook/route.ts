@@ -1,5 +1,5 @@
 import { getDb } from "@/server/db";
-import { validSignature } from "@/server/whatsapp-cloud";
+import { validSharedSecret, validSignature } from "@/server/whatsapp-cloud";
 import { handleInbound, newInboundState, parseInbound } from "@/server/whatsapp-inbound";
 import { whatsappFromEnv } from "@/server/whatsapp-runtime";
 
@@ -19,7 +19,10 @@ export async function POST(req: Request) {
   const wa = whatsappFromEnv();
   if (!wa) return Response.json({ error: "disabled" }, { status: 404 });
   const raw = await req.text();
-  if (!validSignature(raw, req.headers.get("x-hub-signature-256"), wa.appSecret)) {
+  const trusted = wa.provider === "360dialog"
+    ? validSharedSecret(req.headers.get("x-webhook-secret"), wa.appSecret)
+    : validSignature(raw, req.headers.get("x-hub-signature-256"), wa.appSecret);
+  if (!trusted) {
     return Response.json({ error: "bad_signature" }, { status: 401 });
   }
   let body: unknown;
