@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { AttributionCapture } from "@/components/attribution-capture";
 import { HowItWorks } from "@/components/how-it-works";
 import { MiniCartBar } from "@/components/mini-cart-bar";
+import { PageTracker } from "@/components/page-tracker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppButton } from "@/components/whatsapp-button";
@@ -21,6 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <AttributionCapture />
+        <Suspense fallback={null}>
+          <PageTracker />
+        </Suspense>
         <SiteHeader />
         <main className="page-in mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:pb-6">{children}</main>
         <HowItWorks />
