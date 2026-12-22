@@ -6,6 +6,7 @@ import { cartTotals } from "@/lib/cart";
 import { CITIES } from "@/lib/cities";
 import { normalizeDigits } from "@/lib/digits";
 import { formatPrice } from "@/lib/money";
+import { track } from "@/lib/track";
 import { useCart } from "@/lib/use-cart";
 import { CartSendBar } from "./cart-send-bar";
 import { ProductImage } from "./product-image";
@@ -21,10 +22,31 @@ export function CartView() {
   const [link, setLink] = useState<string | null>(null);
   const keyRef = useRef<string | null>(null); // one key per cart, so a double tap saves one order
   const totals = cartTotals(cart);
+  const started = useRef(false); // form touched
+  const filled = useRef(new Set<string>()); // fields already reported as filled
+
+  // Funnel tracking: only that a step happened, never what was typed.
+  function isField(t: EventTarget): t is HTMLInputElement | HTMLSelectElement {
+    return (t instanceof HTMLInputElement || t instanceof HTMLSelectElement) && ["name", "phone", "city"].includes(t.name);
+  }
+  function onFocus(e: React.FocusEvent) {
+    if (started.current || !isField(e.target)) return;
+    started.current = true;
+    track("form_start");
+  }
+  function onBlur(e: React.FocusEvent) {
+    if (!isField(e.target) || !e.target.value.trim() || filled.current.has(e.target.name)) return;
+    filled.current.add(e.target.name);
+    track(`field_${e.target.name}` as "field_name" | "field_phone" | "field_city");
+  }
+  function onInvalid(e: React.FormEvent) {
+    if (isField(e.target)) track("submit_blocked", undefined, e.target.name);
+  }
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
     if (phase === "sending") return;
+    track("submit_ok");
     keyRef.current ??= crypto.randomUUID();
     setPhase("sending");
     try {
@@ -36,15 +58,17 @@ export function CartView() {
           items: cart.map((l) => ({ productId: l.productId, size: l.size, quantity: l.quantity })),
         }),
       });
-      if (res.status === 409) return setPhase("unavailable");
-      if (res.status === 400) return setPhase("invalid");
-      if (!res.ok) return setPhase("error");
+      if (res.status === 409) { track("submit_error", undefined, "unavailable"); return setPhase("unavailable"); }
+      if (res.status === 400) { track("submit_error", undefined, "invalid"); return setPhase("invalid"); }
+      if (!res.ok) { track("submit_error", undefined, "server"); return setPhase("error"); }
       const data: { whatsapp: string | null } = await res.json();
+      track("order_placed");
       setLink(data.whatsapp);
       clear();
       setPhase("sent");
       if (data.whatsapp) window.location.href = data.whatsapp;
     } catch {
+      track("submit_error", undefined, "network");
       setPhase("error");
     }
   }
@@ -73,7 +97,7 @@ export function CartView() {
   }
 
   return (
-    <form id="cart-form" onSubmit={send} className="grid gap-6 pb-20 lg:grid-cols-[2fr_1fr] md:pb-0">
+    <form id="cart-form" onSubmit={send} onFocus={onFocus} onBlur={onBlur} onInvalidCapture={onInvalid} className="grid gap-6 pb-20 lg:grid-cols-[2fr_1fr] md:pb-0">
       <ul className="space-y-3">
         {cart.map((l, i) => (
           <li key={`${l.productId}|${l.size}`} className="flex gap-3 rounded border border-line bg-white p-3">
@@ -101,13 +125,13 @@ export function CartView() {
           <div className="flex justify-between border-t border-line pt-1 text-lg font-bold"><dt>الإجمالي</dt><dd>{formatPrice(totals.totalCents)}</dd></div>
         </dl>
         <label className="block text-sm">الاسم
-          <input required minLength={2} maxLength={60} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
+          <input name="name" required minLength={2} maxLength={60} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
         </label>
         <label className="block text-sm">رقم الهاتف
-          <input required type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="777 123 456" value={phone} onChange={(e) => setPhone(normalizeDigits(e.target.value))} className="mt-1 w-full rounded border border-line p-2" />
+          <input name="phone" required type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="777 123 456" value={phone} onChange={(e) => setPhone(normalizeDigits(e.target.value))} className="mt-1 w-full rounded border border-line p-2" />
         </label>
         <label className="block text-sm">المدينة
-          <select required value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded border border-line p-2">
+          <select name="city" required value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded border border-line p-2">
             <option value="">اختر مدينتك</option>
             {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
