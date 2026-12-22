@@ -85,6 +85,11 @@ model Order {
   multiApplied   Boolean
   lockedAt       DateTime    @default(now())
   returnRequestedAt DateTime?
+  // Where the customer came from when it was a paid ad (Meta fills these into the ad link).
+  adSource       String?
+  adCampaignId   String?
+  adSetId        String?
+  adId           String?
   events         OrderEvent[]
   items          OrderItem[]
 

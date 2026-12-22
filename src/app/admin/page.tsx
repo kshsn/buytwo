@@ -59,6 +59,7 @@ async function AdminContent({ searchParams }: Props) {
                 <span>{o.city}</span>
                 <span>{formatPrice(o.totalCents)}</span>
                 <span>{LABELS[o.status] ?? o.status}</span>
+                <span className="text-sm text-muted">{o.ad ?? "زيارة مباشرة"}</span>
                 {o.overdue && <span className="font-bold text-brand-dark">متأخر</span>}
                 {o.returnRequested && <span>طلب إرجاع</span>}
               </Link>

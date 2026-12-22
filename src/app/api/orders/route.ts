@@ -1,3 +1,4 @@
+import { readAttribution } from "@/lib/attribution";
 import { loadConfig } from "@/lib/config";
 import { buildOrderMessage } from "@/lib/order-message";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   if (!body) return Response.json({ error: "invalid" }, { status: 400 });
   try {
-    const r = await createOrder(getDb(), body, rulesFromEnv());
+    const r = await createOrder(getDb(), body, rulesFromEnv(), readAttribution(req.headers.get("cookie")));
     if (!r.ok) {
       const status = r.error === "invalid" ? 400 : r.error === "unavailable" ? 409 : 503;
       return Response.json({ error: r.error, removed: r.removed }, { status });
