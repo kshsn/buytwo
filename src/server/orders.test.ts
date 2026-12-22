@@ -38,6 +38,14 @@ describe("createOrder", () => {
     const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("ad"), items: [{ productId: a, size: "", quantity: 1 }] }, undefined, { s: "fb", c: "111", a: "222", d: "333" });
     expect(r.ok && [r.order.adSource, r.order.adCampaignId, r.order.adSetId, r.order.adId]).toEqual(["fb", "111", "222", "333"]);
   });
+  it("accepts a phone typed with Arabic digits and saves it with ordinary digits", async () => {
+    const r = await createOrder(ctx.db, { ...who, phone: "٧٧٧ ١٢٣ ٤٥٦", idempotencyKey: key("arabic-digits"), items: [{ productId: a, size: "", quantity: 1 }] });
+    expect(r.ok && r.order.phone).toBe("777 123 456");
+  });
+  it("still rejects a phone with letters", async () => {
+    const r = await createOrder(ctx.db, { ...who, phone: "abc12345", idempotencyKey: key("bad-phone"), items: [{ productId: a, size: "", quantity: 1 }] });
+    expect(r.ok).toBe(false);
+  });
   it("leaves the ad empty for a direct visitor", async () => {
     const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("direct"), items: [{ productId: a, size: "", quantity: 1 }] });
     expect(r.ok && r.order.adSource).toBeNull();
