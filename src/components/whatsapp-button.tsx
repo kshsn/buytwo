@@ -15,7 +15,7 @@ export async function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="تواصل عبر واتساب"
-      className="fixed bottom-6 left-6 z-50 flex h-14 items-center gap-2 rounded-full bg-wa px-5 font-bold text-white shadow-lg"
+      className="fixed bottom-24 left-6 z-50 md:bottom-6 flex h-14 items-center gap-2 rounded-full bg-wa px-5 font-bold text-white shadow-lg"
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z" />
