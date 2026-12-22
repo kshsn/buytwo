@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { PrismaClient } from "@/generated/prisma/client";
+import type { Attribution } from "@/lib/attribution";
 import { CITIES } from "@/lib/cities";
 import { defaultRules, priceCart, type PricingRules } from "@/lib/pricing";
 import { getLatestRate } from "./rates";
@@ -28,7 +29,7 @@ function loadOrder(db: PrismaClient, where: { id?: string; idempotencyKey?: stri
 
 // Saves the order with prices locked at this moment. The client's prices are
 // never used: everything is priced again here from the database and the latest rate.
-export async function createOrder(db: PrismaClient, raw: unknown, rules: PricingRules = defaultRules): Promise<CreateResult> {
+export async function createOrder(db: PrismaClient, raw: unknown, rules: PricingRules = defaultRules, attribution: Attribution | null = null): Promise<CreateResult> {
   const parsed = orderInput.safeParse(raw);
   if (!parsed.success) return { ok: false, error: "invalid" };
   const input = parsed.data;
@@ -78,6 +79,10 @@ export async function createOrder(db: PrismaClient, raw: unknown, rules: Pricing
         totalCents: priced.totalCents,
         egpPerUsd: rate.egpPerUsd,
         multiApplied: priced.multiDiscountApplied,
+        adSource: attribution?.s ?? null,
+        adCampaignId: attribution?.c ?? null,
+        adSetId: attribution?.a ?? null,
+        adId: attribution?.d ?? null,
         items: {
           create: lines.map((l, n) => {
             const p = byId.get(l.productId)!;
