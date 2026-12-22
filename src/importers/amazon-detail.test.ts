@@ -76,3 +76,15 @@ describe("parseAmazonSizes", () => {
     expect(parseAmazonSizes("<html></html>")).toEqual([]);
   });
 });
+
+describe("parseAmazonSizes order and splitting", () => {
+  it("sorts clothing sizes from small to large", () => {
+    expect(parseAmazonSizes(`"variationValues":{"size_name":["XXL","3XL","M","L","XL","2XL","S"]}`)).toEqual(["S", "M", "L", "XL", "XXL", "2XL", "3XL"]));
+  });
+  it("splits a value that lists several sizes and fixes the case", () => {
+    expect(parseAmazonSizes(`"variationValues":{"size_name":["S، M، L، Xl، Xxl"]}`)).toEqual(["S", "M", "L", "XL", "XXL"]);
+  });
+  it("sorts shoe numbers and keeps other labels after", () => {
+    expect(parseAmazonSizes(`"variationValues":{"size_name":["One Size","42","40"]}`)).toEqual(["40", "42", "One Size"]);
+  });
+});
