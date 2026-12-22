@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { cartTotals } from "@/lib/cart";
 import { CITIES } from "@/lib/cities";
+import { normalizeDigits } from "@/lib/digits";
 import { formatPrice } from "@/lib/money";
 import { useCart } from "@/lib/use-cart";
 import { ProductImage } from "./product-image";
 
-type Phase = "idle" | "sending" | "error" | "unavailable" | "sent";
+type Phase = "idle" | "sending" | "error" | "invalid" | "unavailable" | "sent";
 
 export function CartView() {
   const { cart, setQty, remove, clear } = useCart();
@@ -35,6 +36,7 @@ export function CartView() {
         }),
       });
       if (res.status === 409) return setPhase("unavailable");
+      if (res.status === 400) return setPhase("invalid");
       if (!res.ok) return setPhase("error");
       const data: { whatsapp: string | null } = await res.json();
       setLink(data.whatsapp);
@@ -70,7 +72,7 @@ export function CartView() {
   }
 
   return (
-    <form onSubmit={send} className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+    <form onSubmit={send} className="grid gap-6 pb-20 lg:grid-cols-[2fr_1fr] md:pb-0">
       <ul className="space-y-3">
         {cart.map((l, i) => (
           <li key={`${l.productId}|${l.size}`} className="flex gap-3 rounded border border-line bg-white p-3">
@@ -98,10 +100,10 @@ export function CartView() {
           <div className="flex justify-between border-t border-line pt-1 text-lg font-bold"><dt>الإجمالي</dt><dd>{formatPrice(totals.totalCents)}</dd></div>
         </dl>
         <label className="block text-sm">الاسم
-          <input required minLength={2} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
+          <input required minLength={2} maxLength={60} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
         </label>
         <label className="block text-sm">رقم الهاتف
-          <input required type="tel" inputMode="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 w-full rounded border border-line p-2" />
+          <input required type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="777 123 456" value={phone} onChange={(e) => setPhone(normalizeDigits(e.target.value))} className="mt-1 w-full rounded border border-line p-2" />
         </label>
         <label className="block text-sm">المدينة
           <select required value={city} onChange={(e) => setCity(e.target.value)} className="mt-1 w-full rounded border border-line p-2">
@@ -110,11 +112,23 @@ export function CartView() {
           </select>
         </label>
         {phase === "error" && <p role="alert" className="text-sm text-brand-dark">تعذّر حفظ الطلب، تحقق من الاتصال وحاول مرة أخرى. لم يُسحب أي مبلغ.</p>}
+        {phase === "invalid" && <p role="alert" className="text-sm text-brand-dark">تحقق من الاسم ورقم الهاتف (أرقام فقط، مثل 777123456) ثم أعد المحاولة.</p>}
         {phase === "unavailable" && <p role="alert" className="text-sm text-brand-dark">بعض المنتجات لم تعد متوفرة. احذفها من السلة أو حدّث الصفحة.</p>}
         <button type="submit" disabled={phase === "sending"} className="w-full rounded bg-wa px-6 py-3 font-bold text-white disabled:opacity-60">
           {phase === "sending" ? "جارٍ الحفظ…" : "أرسل الطلب عبر واتساب"}
         </button>
         <p className="text-xs text-muted">السعر النهائي يُحسب عند الإرسال بسعر الصرف اليوم ويُثبَّت في طلبك.</p>
+      </div>
+
+      {/* Phones: total and the send button stay in view while the customer fills the form. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-white px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.12)] md:hidden">
+        <p className="text-sm leading-tight">
+          <span className="block text-muted">الإجمالي</span>
+          <strong className="text-lg text-brand">{formatPrice(totals.totalCents)}</strong>
+        </p>
+        <button type="submit" disabled={phase === "sending"} className="min-h-12 rounded-full bg-wa px-6 font-extrabold text-white disabled:opacity-60">
+          {phase === "sending" ? "جارٍ الحفظ…" : "إتمام الطلب"}
+        </button>
       </div>
     </form>
   );
