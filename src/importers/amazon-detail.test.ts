@@ -79,7 +79,7 @@ describe("parseAmazonSizes", () => {
 
 describe("parseAmazonSizes order and splitting", () => {
   it("sorts clothing sizes from small to large", () => {
-    expect(parseAmazonSizes(`"variationValues":{"size_name":["XXL","3XL","M","L","XL","2XL","S"]}`)).toEqual(["S", "M", "L", "XL", "XXL", "2XL", "3XL"]));
+    expect(parseAmazonSizes(`"variationValues":{"size_name":["XXL","3XL","M","L","XL","2XL","S"]}`)).toEqual(["S", "M", "L", "XL", "XXL", "2XL", "3XL"]);
   });
   it("splits a value that lists several sizes and fixes the case", () => {
     expect(parseAmazonSizes(`"variationValues":{"size_name":["S، M، L، Xl، Xxl"]}`)).toEqual(["S", "M", "L", "XL", "XXL"]);
