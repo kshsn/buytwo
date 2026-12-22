@@ -47,17 +47,34 @@ export async function withDetailFetcher<T>(run: (get: (asin: string) => Promise<
   }
 }
 
-// The size choices of an Amazon product page (the size_name variation), in page order, no duplicates.
+// Clothing letter sizes from smallest to largest; numbers sort by value; anything else keeps its page order after them.
+const rank = (v: string): number => {
+  const n = /^(\d+)\s*(?:XL|X)$/.exec(v);
+  if (n) return 100 + Number(n[1]);
+  const x = /^(X{1,5})(S|L)$/.exec(v);
+  if (x) return x[2] === "S" ? 20 - x[1].length : 30 + x[1].length;
+  const i = ["S", "M", "L", "XL"].indexOf(v);
+  if (i >= 0) return 20 + i;
+  if (/^\d+(?:\.\d+)?$/.test(v)) return 1000 + Number(v);
+  return 5000;
+};
+const LETTER_SIZE = /^(?:\d*\s*X{0,5}[SML]|\d+\s*XL?)$/i;
+
+// The size choices of an Amazon product page (the size_name variation): one entry per size
+// (a value like "S، M، L" is split), letter sizes upper-cased and sorted small to large, no duplicates.
 export function parseAmazonSizes(html: string): string[] {
-  const out: string[] = [];
+  const found: string[] = [];
   const add = (raw: string) => {
-    const v = decode(raw.replace(/<[^>]+>/g, " "));
-    if (v && v.length <= 30 && !out.includes(v) && out.length < 20) out.push(v);
+    for (const part of decode(raw.replace(/<[^>]+>/g, " ")).split(/\s*[،,]\s*/)) {
+      const t = part.trim();
+      const v = LETTER_SIZE.test(t) ? t.replace(/\s+/g, "").toUpperCase() : t;
+      if (v && v.length <= 30 && !found.includes(v) && found.length < 20) found.push(v);
+    }
   };
   const json = /"variationValues"\s*:\s*\{[^}]*?"size_name"\s*:\s*\[([^\]]*)\]/.exec(html)?.[1];
   if (json) for (const m of json.matchAll(/"((?:[^"\\]|\\.)*)"/g)) add(m[1].replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))));
-  if (out.length === 0) for (const m of html.matchAll(/<option[^>]*id="native_size_name_\d+"[^>]*>([\s\S]*?)<\/option>/g)) add(m[1]);
-  return out;
+  if (found.length === 0) for (const m of html.matchAll(/<option[^>]*id="native_size_name_\d+"[^>]*>([\s\S]*?)<\/option>/g)) add(m[1]);
+  return found.map((v, i) => ({ v, i })).sort((p, q) => rank(p.v) - rank(q.v) || p.i - q.i).map((e) => e.v);
 }
 
 export type DetailData = {
