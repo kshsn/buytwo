@@ -39,3 +39,12 @@ describe("adLabel", () => {
     expect(adLabel({ adSource: "fb", adCampaignId: "1", adSetId: "120249423150750489", adId: "999" })).toBe("Meta — أطفال (عدن، تعز، صنعاء، إب) · 999");
   });
 });
+
+describe("Google ad clicks", () => {
+  it("counts a gclid click as a Google visit even without utm tags", () => {
+    expect(parseAttribution("?gclid=Cj0KCQ")).toEqual({ s: "google" });
+  });
+  it("labels Google visits", () => {
+    expect(adLabel({ adSource: "google", adCampaignId: "5", adSetId: null, adId: null })).toBe("Google");
+  });
+});

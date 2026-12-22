@@ -19,7 +19,8 @@ export type Attribution = z.infer<typeof attributionSchema>;
 // Reads the ad tags from a page address. Returns null when the visit was not from a tagged link.
 export function parseAttribution(search: string): Attribution | null {
   const q = new URLSearchParams(search);
-  const source = q.get("utm_source");
+  // Google auto-tags ad clicks with gclid even when no utm tags are set
+  const source = q.get("utm_source") ?? (q.get("gclid") || q.get("gbraid") || q.get("wbraid") ? "google" : null);
   if (!source) return null;
   const parsed = attributionSchema.safeParse({
     s: source.toLowerCase(),
@@ -62,6 +63,6 @@ const NAMES: Record<string, string> = {
 export function adLabel(a: { adSource: string | null; adCampaignId: string | null; adSetId: string | null; adId: string | null }): string | null {
   if (!a.adSource) return null;
   const parts = [a.adSetId, a.adId].filter((x): x is string => !!x).map((x) => NAMES[x] ?? x);
-  const base = a.adSource === "fb" ? "Meta" : a.adSource;
+  const base = a.adSource === "fb" ? "Meta" : a.adSource === "google" ? "Google" : a.adSource;
   return parts.length ? `${base} — ${parts.join(" · ")}` : base;
 }

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { track } from "@/lib/track";
 import { useCart } from "@/lib/use-cart";
 
 interface AddToCartProps {
@@ -28,6 +29,7 @@ export function AddToCart(p: AddToCartProps) {
     setError("");
     add({ productId: p.productId, title: p.title, image: p.image, code: p.code, size, quantity: 1, singleCents: p.singleCents, multiCents: p.multiCents });
     setAdded(true);
+    track("add_to_cart");
   }
 
   return (

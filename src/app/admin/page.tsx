@@ -48,6 +48,7 @@ async function AdminContent({ searchParams }: Props) {
         <form className="mb-3 flex gap-2" role="search">
           <input name="q" defaultValue={sp.q ?? ""} aria-label="بحث برقم الطلب أو المدينة" placeholder="رقم الطلب أو المدينة" className="flex-1 rounded border border-line p-2" />
           <button className="rounded bg-brand px-4 font-bold text-white">بحث</button>
+          <Link href="/admin/funnel" className="inline-flex items-center rounded border border-line px-3">مسار الزوّار</Link>
           <Link href={sp.overdue === "1" ? "/admin" : "/admin?overdue=1"} className="inline-flex items-center rounded border border-line px-3">{sp.overdue === "1" ? "كل الطلبات" : "المتأخرة فقط"}</Link>
         </form>
         {orders.ok && orders.orders.length === 0 && <p className="text-muted">لا توجد طلبات.</p>}
