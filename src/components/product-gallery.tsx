@@ -25,7 +25,7 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
   if (images.length === 0) return <ProductImage src={null} alt={alt} className="aspect-[3/4] w-full rounded border border-line" />;
 
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <button
         type="button"
         onClick={() => setOpen(true)}
