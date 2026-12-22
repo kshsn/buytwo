@@ -1,8 +1,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 const GRAPH = "https://graph.facebook.com/v21.0";
+const DIALOG360 = "https://waba-v2.360dialog.io";
 
-export type CloudConfig = { token: string; phoneId: string };
+export type Provider = "meta" | "360dialog";
+export type CloudConfig = { token: string; phoneId?: string; provider?: Provider };
 export type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string }) => Promise<{ ok: boolean; status: number }>;
 
 export type CloudSender = {
@@ -10,14 +12,23 @@ export type CloudSender = {
   sendTemplate(to: string, name: string, params: string[]): Promise<boolean>;
 };
 
-// Sends through WhatsApp Cloud API. Never throws: a failed send returns false and the order flow goes on.
+// Where and how a message is posted: Meta's own Cloud API, or 360dialog (same body, other address and key header).
+export function sendTarget(cfg: CloudConfig): { url: string; headers: Record<string, string> } {
+  if (cfg.provider === "360dialog") {
+    return { url: `${DIALOG360}/messages`, headers: { "D360-API-KEY": cfg.token, "Content-Type": "application/json" } };
+  }
+  return { url: `${GRAPH}/${cfg.phoneId}/messages`, headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" } };
+}
+
+// Sends through the WhatsApp Cloud API. Never throws: a failed send returns false and the order flow goes on.
 export function makeCloudSender(cfg: CloudConfig, fetcher: FetchLike = fetch as unknown as FetchLike): CloudSender {
   async function post(payload: Record<string, unknown>): Promise<boolean> {
     try {
-      const r = await fetcher(`${GRAPH}/${cfg.phoneId}/messages`, {
+      const { url, headers } = sendTarget(cfg);
+      const r = await fetcher(url, {
         method: "POST",
-        headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ messaging_product: "whatsapp", ...payload }),
+        headers,
+        body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", ...payload }),
       });
       if (!r.ok) console.error("whatsapp send failed", r.status);
       return r.ok;
@@ -46,5 +57,13 @@ export function validSignature(rawBody: string, header: string | null, appSecret
   if (!header?.startsWith("sha256=")) return false;
   const want = createHmac("sha256", appSecret).update(rawBody).digest();
   const got = Buffer.from(header.slice(7), "hex");
+  return got.length === want.length && timingSafeEqual(got, want);
+}
+
+// 360dialog does not sign bodies; it sends back a secret header we set when registering the webhook.
+export function validSharedSecret(header: string | null, secret: string): boolean {
+  if (!header) return false;
+  const want = Buffer.from(secret);
+  const got = Buffer.from(header);
   return got.length === want.length && timingSafeEqual(got, want);
 }
