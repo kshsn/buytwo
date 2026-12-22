@@ -6,6 +6,11 @@ const schema = z.object({
   IMAGE_DIR: z.string().min(1),
   WALLET_NUMBER: z.string().optional(),
   WHATSAPP_NUMBER: z.string().optional(),
+  // WhatsApp Cloud API (all four needed to turn automation on)
+  WHATSAPP_TOKEN: z.string().optional(),
+  WHATSAPP_PHONE_ID: z.string().optional(),
+  WHATSAPP_APP_SECRET: z.string().optional(),
+  WHATSAPP_VERIFY_TOKEN: z.string().optional(),
   MARGIN_SINGLE: z.coerce.number().positive().default(1.5),
   MARGIN_MULTI: z.coerce.number().positive().default(1.2),
   MULTI_THRESHOLD: z.coerce.number().int().positive().default(2),
