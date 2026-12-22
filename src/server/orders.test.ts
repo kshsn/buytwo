@@ -34,6 +34,14 @@ describe("createOrder", () => {
     const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("2"), items: [{ productId: a, size: "", quantity: 1 }, { productId: b, size: "", quantity: 1 }] });
     expect(r.ok && r.order.totalCents).toBe(6400);
   });
+  it("saves the ad it came from", async () => {
+    const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("ad"), items: [{ productId: a, size: "", quantity: 1 }] }, undefined, { s: "fb", c: "111", a: "222", d: "333" });
+    expect(r.ok && [r.order.adSource, r.order.adCampaignId, r.order.adSetId, r.order.adId]).toEqual(["fb", "111", "222", "333"]);
+  });
+  it("leaves the ad empty for a direct visitor", async () => {
+    const r = await createOrder(ctx.db, { ...who, idempotencyKey: key("direct"), items: [{ productId: a, size: "", quantity: 1 }] });
+    expect(r.ok && r.order.adSource).toBeNull();
+  });
   it("the same key twice gives one order", async () => {
     const input = { ...who, idempotencyKey: key("3"), items: [{ productId: a, size: "", quantity: 1 }] };
     const [x, y] = await Promise.all([createOrder(ctx.db, input), createOrder(ctx.db, input)]);
