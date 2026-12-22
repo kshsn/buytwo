@@ -139,3 +139,21 @@ model OrderEvent {
 
   @@unique([orderId, status])
 }
+
+// One step a visitor took on the site (page view, scroll, add to cart, form step...).
+// No names, phones or typed text: only which step happened, plus the ad the visitor came from.
+model TrackEvent {
+  id           String   @id @default(cuid())
+  visitor      String // random id kept in a cookie, not tied to a person
+  event        String
+  path         String?
+  detail       String?
+  adSource     String?
+  adCampaignId String?
+  adSetId      String?
+  adId         String?
+  at           DateTime @default(now())
+
+  @@index([at])
+  @@index([visitor])
+}
