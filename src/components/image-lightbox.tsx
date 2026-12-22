@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface ImageLightboxProps {
   images: string[];
@@ -50,7 +51,9 @@ export function ImageLightbox({ images, alt, start, onClose }: ImageLightboxProp
     }
   }, [zoomed, index]);
 
-  return (
+  // Rendered on <body>: the page wrapper keeps a transform from its fade-in animation, which would
+  // otherwise make "fixed" mean "as tall as the page" and push the photo off a phone screen.
+  return createPortal(
     <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-50 flex flex-col bg-black/95">
       <div className="flex items-center justify-between p-3 text-white">
         <span className="text-sm">{index + 1} / {images.length}</span>
@@ -83,6 +86,7 @@ export function ImageLightbox({ images, alt, start, onClose }: ImageLightboxProp
           <button type="button" onClick={() => go(index + 1)} disabled={index === last} aria-label="الصورة التالية" className="min-h-11 min-w-11 rounded-full bg-white/15 text-2xl text-white disabled:opacity-30">‹</button>
         </div>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
