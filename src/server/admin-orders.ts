@@ -1,4 +1,5 @@
 import type { PrismaClient } from "@/generated/prisma/client";
+import { adLabel } from "@/lib/attribution";
 
 export const STATUSES = ["new", "slip_received", "verified", "bought", "shipped"] as const;
 export type Status = (typeof STATUSES)[number];
@@ -34,6 +35,7 @@ export async function setOrderStatus(db: PrismaClient, adminId: string | null, o
 
 export type OrderRow = {
   id: string; number: number; city: string; totalCents: number; status: string; lockedAt: Date; overdue: boolean; returnRequested: boolean;
+  ad: string | null; // which paid campaign/ad it came from; null for direct visitors
 };
 
 export async function listOrders(
@@ -56,6 +58,7 @@ export async function listOrders(
     id: o.id, number: o.number, city: o.city, totalCents: o.totalCents, status: o.status, lockedAt: o.lockedAt,
     overdue: ["verified", "bought"].includes(o.status) && o.events.some((e) => e.at.getTime() < cutoff),
     returnRequested: o.returnRequestedAt !== null,
+    ad: adLabel(o),
   }));
   return { ok: true, orders: opts.overdueOnly ? out.filter((o) => o.overdue) : out };
 }
