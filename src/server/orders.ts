@@ -2,13 +2,14 @@ import { z } from "zod";
 import type { PrismaClient } from "@/generated/prisma/client";
 import type { Attribution } from "@/lib/attribution";
 import { CITIES } from "@/lib/cities";
+import { normalizeDigits } from "@/lib/digits";
 import { defaultRules, priceCart, type PricingRules } from "@/lib/pricing";
 import { getLatestRate } from "./rates";
 
 export const orderInput = z.object({
   idempotencyKey: z.string().min(8).max(64),
   customerName: z.string().transform((v) => v.replace(/\s+/g, " ").trim()).pipe(z.string().min(2).max(60)),
-  phone: z.string().trim().regex(/^\+?[0-9][0-9\s-]{6,19}$/),
+  phone: z.string().transform(normalizeDigits).pipe(z.string().trim().regex(/^\+?[0-9][0-9\s-]{6,19}$/)),
   city: z.enum(CITIES),
   items: z
     .array(z.object({ productId: z.string().min(1).max(40), size: z.string().max(20).default(""), quantity: z.number().int().min(1).max(10) }))

@@ -3,6 +3,7 @@ import { Cairo } from "next/font/google";
 import { Suspense } from "react";
 import { AttributionCapture } from "@/components/attribution-capture";
 import { HowItWorks } from "@/components/how-it-works";
+import { MiniCartBar } from "@/components/mini-cart-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppButton } from "@/components/whatsapp-button";
@@ -21,9 +22,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-full flex-col font-sans">
         <AttributionCapture />
         <SiteHeader />
-        <main className="page-in mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
+        <main className="page-in mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 md:pb-6">{children}</main>
         <HowItWorks />
         <SiteFooter />
+        <Suspense fallback={null}>
+          <MiniCartBar />
+        </Suspense>
         <Suspense fallback={null}>
           <WhatsAppButton />
         </Suspense>

@@ -42,7 +42,7 @@ test.describe("flow 1: one item", () => {
     await expect(page.getByText("112.50 ر.س").first()).toBeVisible();
     await page.getByRole("button", { name: "أضف إلى السلة" }).click();
     await page.goto("/cart");
-    await expect(page.getByText("150.00 ر.س")).toBeVisible(); // $30 + $10 shipping, in riyals
+    await expect(page.getByText("150.00 ر.س").first()).toBeVisible(); // $30 + $10 shipping, in riyals
     await fillCustomer(page);
     const order = await send(page);
     expect(order.totalCents).toBe(4000);
@@ -64,7 +64,7 @@ test.describe("flow 2: two items", () => {
     await page.getByRole("radio", { name: "L", exact: true }).check({ force: true }); // the radio is visually hidden
     await page.getByRole("button", { name: "أضف إلى السلة" }).click();
     await page.goto("/cart");
-    await expect(page.getByText("240.00 ر.س")).toBeVisible(); // $30 + $24 + $10 shipping, in riyals
+    await expect(page.getByText("240.00 ر.س").first()).toBeVisible(); // $30 + $24 + $10 shipping, in riyals
     await fillCustomer(page);
     expect((await send(page)).totalCents).toBe(6400);
   });
