@@ -10,6 +10,7 @@ import { formatPrice } from "@/lib/money";
 import { track } from "@/lib/track";
 import { useCart } from "@/lib/use-cart";
 import { CartSendBar } from "./cart-send-bar";
+import { PayNowBox } from "./pay-now-box";
 import { ProductImage } from "./product-image";
 
 type Phase = "idle" | "sending" | "error" | "invalid" | "unavailable" | "sent";
@@ -21,6 +22,7 @@ export function CartView() {
   const [city, setCity] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [link, setLink] = useState<string | null>(null);
+  const [pay, setPay] = useState<{ wallet: string | null; ref: string | null; total: string } | null>(null);
   const keyRef = useRef<string | null>(null); // one key per cart, so a double tap saves one order
   const totals = cartTotals(cart);
   const started = useRef(false); // form touched
@@ -62,9 +64,10 @@ export function CartView() {
       if (res.status === 409) { track("submit_error", undefined, "unavailable"); return setPhase("unavailable"); }
       if (res.status === 400) { track("submit_error", undefined, "invalid"); return setPhase("invalid"); }
       if (!res.ok) { track("submit_error", undefined, "server"); return setPhase("error"); }
-      const data: { whatsapp: string | null } = await res.json();
+      const data: { whatsapp: string | null; wallet?: string | null; ref?: string; totalCents?: number } = await res.json();
       track("order_placed");
       setLink(data.whatsapp);
+      setPay({ wallet: data.wallet ?? null, ref: data.ref ?? null, total: formatPrice(data.totalCents ?? totals.totalCents) });
       clear();
       setPhase("sent");
       const wa = data.whatsapp;
@@ -84,6 +87,7 @@ export function CartView() {
         ) : (
           <p>تعذّر فتح واتساب، تواصل معنا وسنكمل طلبك.</p>
         )}
+        {pay && <PayNowBox wallet={pay.wallet} orderRef={pay.ref} total={pay.total} />}
         <p><Link href="/payment" className="inline font-bold text-brand underline">طريقة الدفع</Link></p>
       </div>
     );
