@@ -11,6 +11,9 @@ export function CategoryBar() {
       <div className="mx-auto flex max-w-6xl items-center px-1 text-sm font-semibold text-white">
         <CategoryMenu />
         <ul className="flex h-11 min-w-0 flex-1 flex-wrap items-center gap-x-1 overflow-hidden">
+          <li className="hidden md:block">
+            <Link href="/picks" className="inline-flex items-center whitespace-nowrap rounded-full bg-brand px-3 py-1 transition-colors hover:bg-brand-dark">اختيارنا</Link>
+          </li>
           {COLLECTIONS.map((c) => (
             <li key={c.slug} className="hidden md:block">
               <Link href={`/collection/${c.slug}`} className="inline-flex items-center whitespace-nowrap rounded-full bg-brand px-3 py-1 transition-colors hover:bg-brand-dark">{c.name}</Link>
