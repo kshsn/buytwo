@@ -26,6 +26,7 @@ async function main() {
         blocked: parseKeywords(cfg.BLOCKED_KEYWORDS),
         delayMs: 1500,
         limit,
+        category: process.env.CATEGORY || undefined,
         log: console.log,
       }),
     );

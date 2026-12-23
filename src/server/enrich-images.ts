@@ -2,6 +2,7 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import { parseAmazonDetails, parseAmazonSizes, parseAmazonGallery, type DetailHtml } from "@/importers/amazon-detail";
 import { discountPercent } from "@/lib/discount";
 import { evaluate } from "@/lib/filters";
+import { minCleanPhotos } from "@/lib/suit-photos";
 
 export type EnrichDeps = {
   getDetail: (asin: string) => Promise<DetailHtml>;
@@ -11,6 +12,7 @@ export type EnrichDeps = {
   minClean?: number; // clean angles a product needs to be shown (default 2)
   delayMs?: number;
   limit?: number;
+  category?: string; // only this category (e.g. "men")
   log?: (msg: string) => void;
 };
 
@@ -28,7 +30,7 @@ export async function enrichImages(db: PrismaClient, deps: EnrichDeps): Promise<
   const r: EnrichResult = { enriched: 0, revived: 0, hidden: 0, failed: 0, skipped: 0, aborted: false };
   const blocked = deps.blocked ?? [];
   const minClean = deps.minClean ?? 2;
-  const rows = await db.product.findMany({ where: { source: "amazon" }, orderBy: [{ visible: "desc" }, { id: "asc" }] });
+  const rows = await db.product.findMany({ where: { source: "amazon", ...(deps.category ? { category: deps.category } : {}) }, orderBy: [{ visible: "desc" }, { id: "asc" }] });
   let streak = 0;
   let done = 0;
   for (const p of rows) {
@@ -47,7 +49,7 @@ export async function enrichImages(db: PrismaClient, deps: EnrichDeps): Promise<
     const stored = (await Promise.all(parseAmazonGallery(page.html).map((u) => deps.storeHq(u)))).filter((x): x is string => !!x);
     const clean: string[] = [];
     for (const s of stored) if (await deps.isClean(s)) clean.push(s);
-    const publish = clean.length >= minClean && evaluate({ title: p.title, priceEgp: Number(p.priceEgp), images: clean }, blocked).publish;
+    const publish = clean.length >= minCleanPhotos(p.category, p.title, minClean) && evaluate({ title: p.title, priceEgp: Number(p.priceEgp), images: clean }, blocked).publish;
     const d = parseAmazonDetails(page.html);
     const sizes = parseAmazonSizes(page.html);
     const details = {
