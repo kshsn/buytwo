@@ -27,5 +27,7 @@ describe("buildOrderMessage", () => {
     expect(text).not.toContain("amazon");
     expect(buildOrderMessage(order)).not.toContain("amazon");
   });
+  it("links the payment page when the site url is known", () => expect(text).toContain("طريقة الدفع: https://gatehub.store/payment"));
+  it("has no payment link when the site url is unknown", () => expect(buildOrderMessage(order)).not.toContain("/payment"));
   it("uses the configured number of return days", () => expect(buildOrderMessage(order, 14)).toContain("14 أيام"));
 });

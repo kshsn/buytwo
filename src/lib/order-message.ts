@@ -34,6 +34,7 @@ export function buildOrderMessage(o: MessageOrder, returnDays = 10, siteUrl?: st
     `الشحن: ${formatPrice(o.logisticsCents)}`,
     `الإجمالي: ${formatPrice(o.totalCents)}`,
     "",
-    `سأرسل صورة سند التحويل الآن. (الإرجاع خلال ${returnDays} أيام وأجرة شحن الإرجاع على العميل)`,
+    `سأحوّل المبلغ إلى المحفظة وأرسل صورة السند مع رقم الطلب الآن.${base ? `\nطريقة الدفع: ${base}/payment` : ""}`,
+    `(الإرجاع خلال ${returnDays} أيام وأجرة شحن الإرجاع على العميل)`,
   ].join("\n");
 }
