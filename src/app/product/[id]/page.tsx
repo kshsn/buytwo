@@ -8,9 +8,10 @@ import { ProductDetails } from "@/components/product-details";
 import { RatingStars } from "@/components/rating-stars";
 import { ProductGallery } from "@/components/product-gallery";
 import { ReturnPolicy } from "@/components/return-policy";
+import { ShareWhatsappButton } from "@/components/share-whatsapp-button";
 import { SizeGuide } from "@/components/size-guide";
 import { formatPrice } from "@/lib/money";
-import { productInquiryMessage, whatsappLink } from "@/lib/whatsapp";
+import { productInquiryMessage, productShareLines, whatsappLink } from "@/lib/whatsapp";
 import { getDb } from "@/server/db";
 import { getProductPage, relatedProducts, rulesFromEnv } from "@/server/storefront";
 
@@ -51,6 +52,8 @@ async function ProductContent({ params }: Props) {
         {ask && (
           <a href={ask} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-full border-2 border-wa px-6 py-2 font-bold text-wa transition-colors hover:bg-wa hover:text-white">اسأل عن هذا المنتج عبر واتساب</a>
         )}
+
+        <ShareWhatsappButton lines={productShareLines({ title: p.title, price: formatPrice(p.singleCents) })} label="شارك هذا المنتج عبر واتساب" />
 
         <SizeGuide category={p.category} />
 
