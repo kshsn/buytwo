@@ -25,9 +25,20 @@ async function Shelves() {
       c, items: (await listProducts(db, { category: c.slug }, rules)).items.slice(0, 8),
     })),
   );
-  const shelves = await Promise.all(
-    COLLECTIONS.map(async (c) => ({ c, items: (await listProducts(db, { collection: c.slug }, rules)).items.slice(0, 8) })),
+  const lists = await Promise.all(
+    COLLECTIONS.map(async (c) => ({ c, all: (await listProducts(db, { collection: c.slug }, rules)).items })),
   );
+  // "offers" contains every "deals" product, so give each product to one shelf only (the most specific first).
+  const seen = new Set<string>();
+  const picked = new Map<string, typeof lists[number]["all"]>();
+  for (const slug of ["deals", "offers", "top-rated"]) {
+    const l = lists.find((x) => x.c.slug === slug);
+    if (!l) continue;
+    const take = l.all.filter((p) => !seen.has(p.id)).slice(0, 8);
+    take.forEach((p) => seen.add(p.id));
+    picked.set(slug, take);
+  }
+  const shelves = lists.map((l) => ({ c: l.c, items: picked.get(l.c.slug) ?? [] })).filter((s) => s.items.length > 0);
   return (
     <>
       <CategoryCircles covers={covers} />
