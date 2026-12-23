@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { cartTotals } from "@/lib/cart";
+import { reportOrderConversion } from "@/lib/ads-conversion";
 import { CITIES } from "@/lib/cities";
 import { normalizeDigits } from "@/lib/digits";
 import { formatPrice } from "@/lib/money";
@@ -66,7 +67,8 @@ export function CartView() {
       setLink(data.whatsapp);
       clear();
       setPhase("sent");
-      if (data.whatsapp) window.location.href = data.whatsapp;
+      const wa = data.whatsapp;
+      reportOrderConversion(() => { if (wa) window.location.href = wa; });
     } catch {
       track("submit_error", undefined, "network");
       setPhase("error");
