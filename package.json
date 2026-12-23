@@ -12,6 +12,7 @@
     "worker": "tsx src/worker/index.ts",
     "create-admin": "tsx scripts/create-admin.ts",
     "enrich-images": "tsx scripts/enrich-images.ts",
+    "add-manual-products": "tsx scripts/add-manual-products.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
