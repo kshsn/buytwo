@@ -1,6 +1,6 @@
 import { readAttribution } from "@/lib/attribution";
 import { loadConfig } from "@/lib/config";
-import { buildOrderMessage } from "@/lib/order-message";
+import { buildOrderMessage, orderRef } from "@/lib/order-message";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getDb } from "@/server/db";
 import { createOrder } from "@/server/orders";
@@ -34,6 +34,8 @@ export async function POST(req: Request) {
     const text = buildOrderMessage(r.order, cfg.RETURN_DAYS, cfg.SITE_URL);
     return Response.json({
       number: r.order.number,
+      ref: orderRef(r.order.number),
+      wallet: (process.env.WALLET_NUMBER ?? "").trim() || null, // already shown on the public /payment page
       totalCents: r.order.totalCents,
       whatsapp: whatsappLink(cfg.WHATSAPP_NUMBER, text),
       message: text,
